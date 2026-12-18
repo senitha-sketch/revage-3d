@@ -2,651 +2,686 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Angampora Academy | අංගම්පොර ශාලාව</title>
-<meta name="description" content="Learn Angampora, Sri Lanka's ancient warrior martial art. Unarmed combat, traditional weaponry, and meditation & healing.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121316">
+<title>Ravage Clothing | 3D Store</title>
+<meta name="description" content="Walk through the Ravage Clothing 3D store. Performance tees priced in LKR. Order via WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600&family=Noto+Sans+Sinhala:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
 <style>
-  :root{
-    --bg:#0f0f0f;
-    --bg-2:#171717;
-    --bg-3:#1f1f1f;
-    --red:#991b1b;
-    --red-bright:#b91c1c;
-    --gold:#d4af37;
-    --gold-soft:#e6c964;
-    --cream:#f5efe0;
-    --muted:#b9b2a0;
-    --radius:14px;
-    --nav-h:72px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
-  body{
-    font-family:'Inter','Noto Sans Sinhala',system-ui,sans-serif;
-    background:var(--bg);
-    color:var(--cream);
-    line-height:1.7;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  h1,h2,h3,.logo{font-family:'Cinzel','Noto Sans Sinhala',serif;letter-spacing:.04em}
-  body.si h1,body.si h2,body.si h3,body.si .logo{font-family:'Noto Sans Sinhala','Cinzel',serif;letter-spacing:0}
-  a{color:inherit;text-decoration:none}
-  img{max-width:100%;display:block}
-  .container{width:min(1180px,92%);margin-inline:auto}
-  section{padding:96px 0;position:relative}
-
-  /* ---------- Buttons ---------- */
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
-    padding:.95rem 2rem;border-radius:999px;border:2px solid var(--gold);
-    font-weight:600;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;
-    cursor:pointer;transition:all .3s ease;font-family:inherit;
-  }
-  .btn-gold{background:var(--gold);color:#111}
-  .btn-gold:hover{background:transparent;color:var(--gold);transform:translateY(-2px)}
-  .btn-outline{background:transparent;color:var(--gold)}
-  .btn-outline:hover{background:var(--gold);color:#111;transform:translateY(-2px)}
-  .btn-red{background:var(--red);border-color:var(--red);color:var(--cream)}
-  .btn-red:hover{background:var(--red-bright);border-color:var(--gold);transform:translateY(-2px)}
-  .btn-wa{background:#25D366;border-color:#25D366;color:#06260f}
-  .btn-wa:hover{background:transparent;color:#25D366;transform:translateY(-2px)}
-
-  /* ---------- Section headings ---------- */
-  .section-head{text-align:center;max-width:720px;margin:0 auto 56px}
-  .eyebrow{color:var(--gold);font-size:.8rem;letter-spacing:.35em;text-transform:uppercase;font-weight:600}
-  .section-head h2{font-size:clamp(1.9rem,4vw,2.8rem);margin:.5rem 0 1rem;color:var(--cream)}
-  .section-head p{color:var(--muted)}
-  .ornament{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px}
-  .ornament::before,.ornament::after{content:"";height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--gold))}
-  .ornament::after{background:linear-gradient(270deg,transparent,var(--gold))}
-  .ornament span{width:10px;height:10px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 0 4px rgba(212,175,55,.2)}
-
-  /* ---------- Navbar ---------- */
-  header{
-    position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);
-    background:rgba(15,15,15,.88);backdrop-filter:blur(10px);
-    border-bottom:1px solid rgba(212,175,55,.25);
-    transition:background .3s;
-  }
-  .nav{display:flex;align-items:center;justify-content:space-between;height:100%}
-  .logo{display:flex;align-items:center;gap:.7rem;font-weight:900;font-size:1.15rem;color:var(--gold)}
-  .logo svg{width:34px;height:34px;flex:none}
-  .logo small{display:block;font-size:.62rem;letter-spacing:.25em;color:var(--muted);font-weight:500;margin-top:-2px}
-  .nav-links{display:flex;align-items:center;gap:1.8rem;list-style:none}
-  .nav-links a{font-size:.88rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--cream);position:relative;padding:.3rem 0;transition:color .3s}
-  .nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--gold);transition:width .3s}
-  .nav-links a:hover,.nav-links a.active{color:var(--gold)}
-  .nav-links a:hover::after,.nav-links a.active::after{width:100%}
-  .lang-btn{
-    background:transparent;border:1px solid var(--gold);color:var(--gold);
-    padding:.4rem 1rem;border-radius:999px;cursor:pointer;font-weight:600;font-size:.85rem;
-    font-family:'Noto Sans Sinhala','Inter',sans-serif;transition:all .3s;
-  }
-  .lang-btn:hover{background:var(--gold);color:#111}
-  .menu-toggle{display:none;background:none;border:0;cursor:pointer;width:40px;height:40px;position:relative}
-  .menu-toggle span,.menu-toggle span::before,.menu-toggle span::after{
-    content:"";position:absolute;left:8px;right:8px;height:2px;background:var(--gold);transition:.3s
-  }
-  .menu-toggle span{top:19px}
-  .menu-toggle span::before{left:0;right:0;top:-7px}
-  .menu-toggle span::after{left:0;right:0;top:7px}
-  .menu-toggle.open span{background:transparent}
-  .menu-toggle.open span::before{top:0;transform:rotate(45deg)}
-  .menu-toggle.open span::after{top:0;transform:rotate(-45deg)}
-  .nav-right{display:flex;align-items:center;gap:1rem}
-
-  /* ---------- Hero ---------- */
-  .hero{
-    min-height:100vh;display:flex;align-items:center;text-align:center;
-    padding:calc(var(--nav-h) + 40px) 0 80px;
-    background:
-      radial-gradient(ellipse at 50% 0%,rgba(153,27,27,.55),transparent 60%),
-      radial-gradient(circle at 15% 85%,rgba(212,175,55,.12),transparent 40%),
-      radial-gradient(circle at 85% 80%,rgba(153,27,27,.25),transparent 45%),
-      linear-gradient(180deg,#0f0f0f 0%,#140909 100%);
-    overflow:hidden;
-  }
-  /* To use a photo banner, uncomment and set your URL:
-  .hero{background-image:linear-gradient(rgba(15,15,15,.75),rgba(15,15,15,.9)),url('YOUR-IMAGE-URL.jpg');background-size:cover;background-position:center} */
-  .hero::before{
-    content:"";position:absolute;inset:0;opacity:.06;pointer-events:none;
-    background-image:repeating-linear-gradient(45deg,var(--gold) 0 1px,transparent 1px 26px),repeating-linear-gradient(-45deg,var(--gold) 0 1px,transparent 1px 26px);
-  }
-  .hero .container{position:relative;z-index:1}
-  .hero .tag{
-    display:inline-block;border:1px solid var(--gold);color:var(--gold);
-    padding:.4rem 1.2rem;border-radius:999px;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;margin-bottom:1.6rem;
-    background:rgba(212,175,55,.06);
-  }
-  .hero h1{
-    font-size:clamp(2.3rem,7vw,5rem);line-height:1.1;font-weight:900;margin-bottom:1.2rem;
-    background:linear-gradient(180deg,#fff3c4,var(--gold) 55%,#9c7a14);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  .hero .si-title{font-family:'Noto Sans Sinhala',serif;font-size:clamp(1.4rem,3.5vw,2.2rem);color:var(--cream);margin-bottom:1.2rem;font-weight:500}
-  .hero p.sub{max-width:720px;margin:0 auto 2.4rem;font-size:clamp(1rem,2vw,1.2rem);color:var(--muted)}
-  .hero-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
-  .hero-stats{display:flex;justify-content:center;gap:clamp(1.5rem,6vw,4rem);margin-top:4rem;flex-wrap:wrap}
-  .stat strong{display:block;font-family:'Cinzel',serif;font-size:2rem;color:var(--gold)}
-  .stat span{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-  .scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:24px;height:40px;border:2px solid rgba(212,175,55,.6);border-radius:14px;z-index:1}
-  .scroll-hint::after{content:"";position:absolute;top:7px;left:50%;width:4px;height:8px;margin-left:-2px;background:var(--gold);border-radius:2px;animation:scrollDot 1.8s infinite}
-  @keyframes scrollDot{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(14px)}}
-
-  /* ---------- About ---------- */
-  #history{background:var(--bg-2)}
-  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-  .about-visual{
-    position:relative;aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;
-    border:1px solid rgba(212,175,55,.4);
-    background:
-      radial-gradient(circle at 50% 35%,rgba(212,175,55,.25),transparent 55%),
-      linear-gradient(160deg,var(--red) 0%,#3a0c0c 60%,#120606 100%);
-    display:flex;align-items:center;justify-content:center;
-  }
-  .about-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .about-visual::after{content:"";position:absolute;inset:14px;border:1px solid rgba(212,175,55,.5);border-radius:8px;pointer-events:none}
-  .about-visual .glyph{font-family:'Noto Sans Sinhala',serif;font-size:clamp(4rem,12vw,7rem);color:var(--gold);text-shadow:0 0 40px rgba(212,175,55,.35);position:relative;z-index:1}
-  .about-text h2{font-size:clamp(1.8rem,3.5vw,2.5rem);margin:.4rem 0 1.2rem;color:var(--gold)}
-  .about-text p{color:var(--muted);margin-bottom:1.2rem}
-  .pillars{display:grid;gap:14px;margin-top:1.6rem}
-  .pillar{display:flex;gap:16px;padding:16px 18px;background:var(--bg-3);border-left:3px solid var(--red);border-radius:8px;transition:all .3s}
-  .pillar:hover{border-left-color:var(--gold);transform:translateX(6px)}
-  .pillar .ico{font-size:1.6rem;flex:none;line-height:1.2}
-  .pillar h3{font-size:1rem;color:var(--cream);margin-bottom:2px}
-  .pillar p{margin:0;font-size:.92rem}
-
-  /* ---------- Cards ---------- */
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-  .card{
-    background:linear-gradient(180deg,var(--bg-3),var(--bg-2));
-    border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);
-    padding:36px 30px;position:relative;overflow:hidden;
-    transition:border-color .35s,transform .35s,box-shadow .35s;
-  }
-  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--red),var(--gold))}
-  .card:hover{border-color:var(--gold);transform:translateY(-8px);box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 1px var(--gold)}
-  .card .level{display:inline-block;font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(212,175,55,.5);padding:.2rem .8rem;border-radius:999px;margin-bottom:1.2rem}
-  .card .icon{font-size:2.6rem;margin-bottom:.8rem}
-  .card h3{font-size:1.35rem;color:var(--cream);margin-bottom:.3rem}
-  .card .si-sub{font-family:'Noto Sans Sinhala',serif;color:var(--gold);font-size:1rem;margin-bottom:1rem}
-  .card p{color:var(--muted);font-size:.95rem;margin-bottom:1.2rem}
-  .card ul{list-style:none;margin-bottom:1.5rem}
-  .card li{position:relative;padding-left:1.4rem;font-size:.9rem;margin-bottom:.4rem}
-  .card li::before{content:"◆";position:absolute;left:0;color:var(--red-bright);font-size:.65rem;top:.35rem}
-  .card .meta{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.1);padding-top:1rem;font-size:.85rem;color:var(--muted)}
-  .card .meta b{color:var(--gold);font-weight:600}
-  #classes{background:var(--bg)}
-
-  /* ---------- Gallery ---------- */
-  #gallery{background:var(--bg-2)}
-  .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:14px}
-  .g-item{position:relative;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:linear-gradient(135deg,#2a0e0e,#151515);transition:border-color .3s}
-  .g-item.wide{grid-column:span 2}
-  .g-item.tall{grid-row:span 2}
-  .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease,filter .4s;filter:saturate(.85) brightness(.85)}
-  .g-item:hover{border-color:var(--gold)}
-  .g-item:hover img{transform:scale(1.08);filter:saturate(1.05) brightness(1)}
-  .g-item::after{content:attr(data-caption);position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;font-size:.85rem;color:var(--cream);background:linear-gradient(transparent,rgba(0,0,0,.85));opacity:0;transform:translateY(10px);transition:.3s}
-  .g-item:hover::after{opacity:1;transform:none}
-  .gallery-note{text-align:center;margin-top:22px;font-size:.82rem;color:var(--muted)}
-  .gallery-note code{background:var(--bg-3);padding:.1rem .5rem;border-radius:4px;color:var(--gold)}
-
-  /* ---------- Events ---------- */
-  #events{background:var(--bg)}
-  .event-box{
-    display:grid;grid-template-columns:1.1fr 1fr;border-radius:var(--radius);overflow:hidden;
-    border:2px solid var(--gold);box-shadow:0 0 60px rgba(153,27,27,.25);
-  }
-  .event-main{padding:48px 44px;background:linear-gradient(135deg,var(--red) 0%,#5c1010 100%);position:relative}
-  .event-main::after{content:"";position:absolute;inset:0;opacity:.07;background-image:repeating-linear-gradient(45deg,#fff 0 1px,transparent 1px 18px)}
-  .event-main>*{position:relative;z-index:1}
-  .badge{display:inline-block;background:var(--gold);color:#111;font-weight:700;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;padding:.3rem .9rem;border-radius:999px;margin-bottom:1.2rem}
-  .event-main h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:.4rem}
-  .event-main .si-sub{font-family:'Noto Sans Sinhala',serif;color:var(--gold-soft);margin-bottom:1rem}
-  .event-main p{color:#f0dede;margin-bottom:1.6rem}
-  .event-details{background:var(--bg-3);padding:48px 40px;display:flex;flex-direction:column;justify-content:center;gap:20px}
-  .detail{display:flex;gap:16px;align-items:flex-start}
-  .detail .ico{font-size:1.5rem;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;flex:none}
-  .detail small{display:block;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:.7rem}
-  .detail strong{font-weight:500;font-size:1.02rem}
-  .event-details .btn{margin-top:6px;align-self:flex-start}
-
-  /* ---------- Contact ---------- */
-  #contact{background:var(--bg-2)}
-  .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:50px}
-  .contact-info h3{font-size:1.5rem;color:var(--gold);margin-bottom:1rem}
-  .contact-info>p{color:var(--muted);margin-bottom:1.8rem}
-  .info-row{display:flex;gap:16px;margin-bottom:1.3rem;align-items:flex-start}
-  .info-row .ico{font-size:1.3rem;width:42px;height:42px;border-radius:50%;background:var(--bg-3);border:1px solid rgba(212,175,55,.4);display:flex;align-items:center;justify-content:center;flex:none}
-  .info-row small{display:block;color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:.7rem}
-  .info-row a:hover{color:var(--gold)}
-  form{background:var(--bg-3);border:1px solid rgba(212,175,55,.3);border-radius:var(--radius);padding:36px 32px}
-  form h3{font-size:1.3rem;color:var(--gold);margin-bottom:1.4rem}
-  .field{margin-bottom:1.1rem}
-  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  label{display:block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
-  input,select,textarea{
-    width:100%;background:var(--bg);border:1px solid rgba(255,255,255,.14);border-radius:8px;
-    padding:.8rem 1rem;color:var(--cream);font:inherit;transition:border-color .3s,box-shadow .3s;
-  }
-  textarea{min-height:110px;resize:vertical}
-  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.18)}
-  select option{background:var(--bg)}
-  .form-note{font-size:.78rem;color:var(--muted);margin-top:.9rem}
-  .form-ok{display:none;margin-top:1rem;padding:.8rem 1rem;border-left:3px solid var(--gold);background:rgba(212,175,55,.1);border-radius:6px;font-size:.9rem}
-
-  /* ---------- Footer ---------- */
-  footer{background:#080808;border-top:3px double var(--gold);padding:56px 0 28px;text-align:center}
-  footer .logo{justify-content:center;font-size:1.5rem;margin-bottom:.6rem}
-  footer .quote{font-family:'Noto Sans Sinhala','Cinzel',serif;color:var(--muted);max-width:560px;margin:0 auto 1.6rem;font-style:italic}
-  .socials{display:flex;justify-content:center;gap:14px;margin-bottom:1.8rem}
-  .socials a{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold);transition:all .3s}
-  .socials a:hover{background:var(--gold);color:#111;transform:translateY(-3px)}
-  .socials svg{width:20px;height:20px;fill:currentColor}
-  .foot-links{display:flex;gap:1.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.6rem;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
-  .foot-links a:hover{color:var(--gold)}
-  .copy{font-size:.8rem;color:#7c7667;border-top:1px solid rgba(255,255,255,.08);padding-top:1.4rem}
-
-  /* ---------- Reveal animation ---------- */
-  .reveal{opacity:0;transform:translateY(32px);transition:opacity .9s ease,transform .9s ease}
-  .reveal.visible{opacity:1;transform:none}
-  .d1{transition-delay:.1s}.d2{transition-delay:.25s}.d3{transition-delay:.4s}
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    .reveal{opacity:1;transform:none;transition:none}
-    .scroll-hint::after{animation:none}
-  }
-
-  /* ---------- Responsive ---------- */
-  @media (max-width:980px){
-    .cards{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
-    .about-grid,.contact-grid,.event-box{grid-template-columns:1fr}
-    .about-visual{aspect-ratio:16/10}
-    .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:190px}
-  }
-  @media (max-width:860px){
-    .menu-toggle{display:block}
-    .nav-links{
-      position:fixed;top:var(--nav-h);left:0;right:0;flex-direction:column;gap:0;
-      background:rgba(15,15,15,.98);border-bottom:1px solid var(--gold);
-      max-height:0;overflow:hidden;transition:max-height .4s ease;
-    }
-    .nav-links.open{max-height:420px}
-    .nav-links li{width:100%;text-align:center}
-    .nav-links a{display:block;padding:1rem}
-    .nav-links a::after{display:none}
-  }
-  @media (max-width:560px){
-    section{padding:72px 0}
-    .logo small{display:none}
-    .row2{grid-template-columns:1fr}
-    .event-main,.event-details{padding:32px 24px}
-    form{padding:28px 20px}
-    .gallery{grid-auto-rows:150px;gap:10px}
-    .hero-stats{margin-top:2.5rem}
-  }
+:root{--bg:#121316;--glass:rgba(26,27,32,.66);--line:rgba(255,255,255,.14);--ink:#f2f2f0;--mute:#a7a9af;--warm:#ffd08a;--coral:#ff4d4f;--d:Oswald,Impact,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--warm);outline-offset:2px}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--line);box-shadow:0 10px 40px rgba(0,0,0,.45)}
+#top{position:fixed;z-index:20;top:12px;left:12px;right:12px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:8px 10px 8px 16px;border-radius:16px}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px var(--d);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.logo svg{width:22px;height:22px}
+#nav{display:flex;gap:2px;justify-content:center}
+.nav-btn{font:600 12px var(--d);letter-spacing:.14em;padding:9px 13px;border-radius:10px;color:var(--mute);transition:.25s;white-space:nowrap}
+.nav-btn:hover,.nav-btn[aria-current="true"]{color:var(--ink);background:rgba(255,255,255,.09)}
+.cart-btn{justify-self:end;font:600 12px var(--d);letter-spacing:.16em;padding:9px 14px;border-radius:10px;border:1px solid var(--line);transition:.25s}
+.cart-btn:hover{background:#fff;color:#111}
+#orbit{position:fixed;z-index:15;top:84px;right:16px;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;font:600 12px var(--d);letter-spacing:.14em;pointer-events:none;transition:opacity .3s}
+#orbit svg{width:16px;height:16px}
+#pins{position:fixed;inset:0;z-index:10;pointer-events:none;overflow:hidden}
+.pin{position:absolute;left:0;top:0;width:0;height:0;padding:0;pointer-events:none;will-change:transform;opacity:0;transition:opacity .3s}
+.pin.show{opacity:1}
+.pin::before{content:"";position:absolute;left:0;bottom:6px;width:1px;height:var(--h,40px);background:linear-gradient(to top,rgba(255,255,255,.95),rgba(255,255,255,.15))}
+.pin .dot{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid rgba(255,255,255,.4);background-clip:padding-box;box-shadow:0 0 16px 4px rgba(255,208,138,.7);pointer-events:auto;cursor:pointer;animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,208,138,.75),0 0 16px 4px rgba(255,208,138,.7)}70%,100%{box-shadow:0 0 0 14px rgba(255,208,138,0),0 0 16px 4px rgba(255,208,138,.7)}}
+.pin .tag{position:absolute;left:0;bottom:calc(var(--h,40px) + 6px);transform:translateX(-50%);white-space:nowrap;pointer-events:auto;cursor:pointer;font:600 12px var(--d);letter-spacing:.14em;padding:8px 14px;border-radius:10px;background:rgba(34,35,40,.88);border:1px solid rgba(255,255,255,.24);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.45),0 0 18px rgba(255,208,138,.18);transition:.25s}
+.pin.hot .tag,.pin.active .tag,.pin .tag:hover{background:#fff;color:#111}
+#bottom{position:fixed;z-index:20;left:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:2px;padding:6px;border-radius:16px;transition:opacity .3s}
+#bottom button{display:flex;align-items:center;gap:8px;font:600 11px var(--d);letter-spacing:.14em;padding:10px 13px;border-radius:10px;transition:.25s;white-space:nowrap}
+#bottom button:hover{background:rgba(255,255,255,.12)}
+#bottom svg{width:16px;height:16px;flex:none}
+#bottom i{width:1px;height:20px;background:var(--line);margin:0 2px}
+#bottom .mini{padding:10px 10px;font-size:15px}
+#hint{position:fixed;z-index:15;right:16px;bottom:18px;font-size:12px;color:var(--mute);transition:opacity .8s;pointer-events:none}
+#hint.gone{opacity:0}
+.panel{position:fixed;z-index:30;top:84px;right:12px;bottom:12px;width:min(420px,calc(100vw - 24px));border-radius:20px;display:flex;flex-direction:column;transform:translateX(calc(100% + 24px));visibility:hidden;transition:transform .5s cubic-bezier(.22,1,.36,1),visibility 0s .5s}
+.panel.open{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.22,1,.36,1),visibility 0s}
+.p-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 20px 14px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--warm);text-transform:uppercase;font-weight:600}
+.p-head h2{font:700 26px/1.1 var(--d);letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);font-size:20px;line-height:1;flex:none;transition:.2s}
+.x:hover{background:#fff;color:#111}
+.p-body{flex:1;overflow-y:auto;padding:16px 20px 24px;overscroll-behavior:contain}
+.card{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px;background:rgba(255,255,255,.04)}
+.card-top{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.ico{width:64px;height:64px;border-radius:12px;background:rgba(255,255,255,.07);display:grid;place-items:center;flex:none}
+.ico svg{width:46px;height:46px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.card h3{font:600 15px/1.25 var(--d);letter-spacing:.06em;text-transform:uppercase}
+.price{font-weight:700;font-size:17px;margin-top:3px}
+.fab{font-size:12px;line-height:1.5;color:var(--mute);margin-bottom:2px}
+.lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:12px 0 7px}
+.lbl b{color:var(--ink);font-weight:600}
+.sws{display:flex;gap:10px;flex-wrap:wrap}
+.sw{width:30px;height:30px;border-radius:50%;background:var(--c);border:2px solid rgba(255,255,255,.35);transition:.2s}
+.sw.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px #fff}
+.szs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sz{padding:10px 0;border-radius:10px;border:1px solid var(--line);font:600 13px var(--d);letter-spacing:.08em;transition:.2s}
+.sz:hover{border-color:#fff}
+.sz.on{background:#fff;color:#111;border-color:#fff}
+.err{color:#ff8a8c;font-size:12.5px;min-height:18px;margin-top:6px}
+.add,.primary{width:100%;padding:14px;border-radius:12px;background:#fff;color:#111;font:600 13px var(--d);letter-spacing:.2em;text-transform:uppercase;transition:.25s}
+.add:hover,.primary:hover{background:var(--coral);color:#fff}
+.zone-btn{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left;padding:16px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:rgba(255,255,255,.04);transition:.25s}
+.zone-btn:hover{background:#fff;color:#111}
+.line{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .ico{width:56px;height:56px}.line .ico svg{width:38px;height:38px}
+.line .meta{flex:1;font-size:13px}
+.line .meta b{display:block;font:600 14px/1.25 var(--d);letter-spacing:.05em;text-transform:uppercase}
+.line .meta span{color:var(--mute);font-size:12px}
+.qty{display:flex;align-items:center;gap:2px;margin-top:8px}
+.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line)}
+.qty button:hover{background:#fff;color:#111}
+.qty em{font-style:normal;width:26px;text-align:center}
+.qty .rm{width:auto;padding:0 10px;margin-left:8px;border:0;color:var(--mute);text-decoration:underline;font-size:12px}
+.amt{font-weight:700;font-size:14px;white-space:nowrap}
+.promo{display:flex;gap:8px;margin-top:16px}
+.field{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--ink);font:inherit;font-size:14px}
+.ghost{padding:0 16px;border-radius:10px;border:1px solid #fff;font:600 12px var(--d);letter-spacing:.14em}
+.ghost:hover{background:#fff;color:#111}
+.totals{margin:14px 0;padding:12px 0;border-block:1px solid var(--line);font-size:14px}
+.totals div{display:flex;justify-content:space-between;padding:3px 0}
+.totals .grand{font-weight:700;font-size:17px;padding-top:8px}
+.disc{color:#7ee2a0}
+#orderForm{display:grid;gap:10px}
+#orderForm h3{font:600 13px var(--d);letter-spacing:.18em;text-transform:uppercase}
+.radio{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:14px}
+.note{font-size:12px;color:var(--mute);text-align:center}
+.empty{text-align:center;color:var(--mute);padding:48px 0}
+#toast{position:fixed;z-index:60;left:50%;bottom:84px;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:11px 18px;border-radius:12px;font-size:13.5px;max-width:88vw;transition:.35s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#loader,#fail{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg);text-align:center;padding:24px;transition:opacity .6s}
+#loader.gone{opacity:0;pointer-events:none}
+#loader p{font:600 13px var(--d);letter-spacing:.3em;color:var(--mute)}
+#fail{display:none}#fail p{max-width:360px;line-height:1.6;color:var(--mute)}
+body.panel-open #hint,body.panel-open #orbit{opacity:0}
+@media (max-width:760px){
+  #top{grid-template-columns:1fr auto;padding:8px 8px 6px 14px;gap:4px 8px}
+  .logo{font-size:15px}
+  #nav{grid-row:2;grid-column:1/-1;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin:0 -4px}
+  #nav::-webkit-scrollbar{display:none}
+  .nav-btn{padding:8px 11px;font-size:11px}
+  #orbit{top:auto;bottom:74px;right:12px;font-size:10px;padding:7px 10px}
+  .panel{top:auto;left:0;right:0;bottom:0;width:100%;height:62dvh;border-radius:20px 20px 0 0;transform:translateY(105%)}
+  .panel.open{transform:none}
+  .p-head{padding:16px 16px 12px}.p-head h2{font-size:22px}.p-body{padding:12px 16px 24px}
+  #bottom{left:8px;padding:4px}
+  #bottom button{padding:9px 9px;font-size:10px;gap:5px}
+  body.panel-open #bottom{opacity:0;pointer-events:none}
+  #hint{display:none}
+  .pin .tag{font-size:10.5px;padding:6px 10px}
+  #toast{bottom:auto;top:128px}
+}
+@media (prefers-reduced-motion:reduce){.pin .dot{animation:none}.panel{transition:none}}
 </style>
 </head>
 <body>
+<canvas id="stage" aria-label="Interactive 3D store. Drag to rotate, scroll or pinch to zoom, click a rack to shop." tabindex="0"></canvas>
+<div id="pins"></div>
 
-<!-- ================= NAVBAR ================= -->
-<header>
-  <div class="container nav">
-    <a href="#home" class="logo" aria-label="Angampora Academy">
-      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-        <circle cx="24" cy="24" r="22" stroke="#d4af37" stroke-width="2"/>
-        <path d="M14 34 L34 14 M34 34 L14 14" stroke="#d4af37" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="24" cy="24" r="5" fill="#991b1b" stroke="#d4af37" stroke-width="1.5"/>
-      </svg>
-      <span>ANGAMPORA<small data-en="ACADEMY" data-si="ශාලාව">ACADEMY</small></span>
-    </a>
-    <div class="nav-right">
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home" data-en="Home" data-si="මුල් පිටුව">Home</a></li>
-        <li><a href="#history" data-en="History" data-si="ඉතිහාසය">History</a></li>
-        <li><a href="#classes" data-en="Training" data-si="පුහුණුව">Training</a></li>
-        <li><a href="#gallery" data-en="Gallery" data-si="ගැලරිය">Gallery</a></li>
-        <li><a href="#contact" data-en="Contact" data-si="සම්බන්ධ වන්න">Contact</a></li>
-      </ul>
-      <button class="lang-btn" id="langBtn" aria-label="Switch language">සිංහල</button>
-      <button class="menu-toggle" id="menuBtn" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
-    </div>
-  </div>
+<header id="top" class="glass">
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 11 4h2l7 16"/><path d="M8 14h8"/></svg><span>Ravage</span></div>
+  <nav id="nav" aria-label="Store zones">
+    <button class="nav-btn" data-nav="explore" aria-current="true">EXPLORE 3D</button>
+    <button class="nav-btn" data-nav="tees">PERFORMANCE TEES</button>
+    <button class="nav-btn" data-nav="perf">TRAINING</button>
+    <button class="nav-btn" data-nav="new">NEW DROPS</button>
+  </nav>
+  <button class="cart-btn" id="cartBtn" aria-label="Open shopping bag">CART [<span id="count">0</span>]</button>
 </header>
+<div id="orbit" class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>3D ORBIT VIEW</div>
 
-<!-- ================= HERO ================= -->
-<section class="hero" id="home">
-  <div class="container">
-    <span class="tag" data-en="Ancient Sri Lankan Martial Art" data-si="පුරාණ ශ්‍රී ලාංකේය සටන් කලාව">Ancient Sri Lankan Martial Art</span>
-    <h1 data-en="Preserving the Warrior Heritage of Lanka" data-si="ලංකාවේ රණශූර උරුමය රකිමු">Preserving the Warrior Heritage of Lanka</h1>
-    <div class="si-title" id="heroSub2" data-en="අංගම්පොර — සිංහල රණශූරයන්ගේ උරුමය" data-si="Angampora — The Legacy of Lanka's Warriors">අංගම්පොර — සිංහල රණශූරයන්ගේ උරුමය</div>
-    <p class="sub" data-en="Step into the arena of kings. Train in the centuries-old art of Angampora: unarmed combat, traditional weaponry and the discipline of mind and body, guided by dedicated masters."
-       data-si="රජුන්ගේ අංගන මණ්ඩපයට පිවිසෙන්න. අතින් සටන, සාම්ප්‍රදායික ආයුධ හරඹ සහ කය සහ සිත දමනය කරන සියවස් ගණනක් පැරණි අංගම්පොර කලාව ගුරුවරුන්ගේ මග පෙන්වීමෙන් ඉගෙන ගන්න.">
-      Step into the arena of kings. Train in the centuries-old art of Angampora: unarmed combat, traditional weaponry and the discipline of mind and body, guided by dedicated masters.</p>
-    <div class="hero-cta">
-      <a href="#contact" class="btn btn-gold" data-en="Join Training" data-si="පුහුණුවට එක්වන්න">Join Training</a>
-      <a href="#history" class="btn btn-outline" data-en="Discover the Art" data-si="කලාව දැනගන්න">Discover the Art</a>
-    </div>
-    <div class="hero-stats">
-      <div class="stat"><strong>2000+</strong><span data-en="Years of Tradition" data-si="වසරක සම්ප්‍රදාය">Years of Tradition</span></div>
-      <div class="stat"><strong>15+</strong><span data-en="Years Teaching" data-si="ඉගැන්වූ වසර">Years Teaching</span></div>
-      <div class="stat"><strong>300+</strong><span data-en="Students Trained" data-si="පුහුණු කළ ශිෂ්‍යයන්">Students Trained</span></div>
-    </div>
-  </div>
-  <div class="scroll-hint" aria-hidden="true"></div>
-</section>
+<div id="bottom" class="glass" role="toolbar" aria-label="Camera presets">
+  <button data-cam="spin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>ROTATE 360°</button><i></i>
+  <button data-cam="in" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6M11 8v6"/></svg>ZOOM</button>
+  <button class="mini" data-cam="out" aria-label="Zoom out">−</button><i></i>
+  <button data-cam="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 12h9V3M12 12v9"/></svg>FLOOR PLAN</button>
+</div>
+<p id="hint">Drag to rotate · Scroll to zoom · Click a rack to shop</p>
 
-<!-- ================= HISTORY ================= -->
-<section id="history">
-  <div class="container about-grid">
-    <div class="about-visual reveal">
-      <!-- Replace with your own photo: <img src="YOUR-IMAGE-URL.jpg" alt="Angampora practitioner"> -->
-      <div class="glyph">අංගම්</div>
-    </div>
-    <div class="about-text reveal d2">
-      <span class="eyebrow" data-en="Our Heritage" data-si="අපගේ උරුමය">Our Heritage</span>
-      <h2 data-en="The Ancient Art of Angampora" data-si="පුරාණ අංගම්පොර කලාව">The Ancient Art of Angampora</h2>
-      <p data-en="Angampora is the indigenous martial art of Sri Lanka, traditionally practised by warriors of the island's kingdoms and passed down through families and masters. It was never only about fighting; it joined combat, healing and spiritual discipline into one complete way of life."
-         data-si="අංගම්පොර යනු ශ්‍රී ලංකාවේ දේශීය සටන් කලාවයි. එය රාජධානි සමයේ රණශූරයන් අතර පැවති, පරම්පරාවෙන් පරම්පරාවට ගුරුවරුන් හරහා පැවත ආ උරුමයකි. එය සටන් කිරීමට පමණක් නොව, සටන, සුවපත් කිරීම සහ ආධ්‍යාත්මික විනය එකට බැඳි සම්පූර්ණ ජීවන රටාවකි.">
-        Angampora is the indigenous martial art of Sri Lanka, traditionally practised by warriors of the island's kingdoms and passed down through families and masters. It was never only about fighting; it joined combat, healing and spiritual discipline into one complete way of life.</p>
-      <p data-en="At our academy, we teach it with respect for tradition, in a safe and structured setting for beginners and experienced students alike."
-         data-si="අපගේ ශාලාවේදී, ආරම්භකයන්ට මෙන්ම පළපුරුදු ශිෂ්‍යයන්ටද සම්ප්‍රදාය කෙරෙහි ගෞරවයෙන්, ආරක්ෂිත සහ ව්‍යුහගත පරිසරයක් තුළ අපි මෙය ඉගැන්වීමු.">
-        At our academy, we teach it with respect for tradition, in a safe and structured setting for beginners and experienced students alike.</p>
-      <div class="pillars">
-        <div class="pillar">
-          <div class="ico">🥋</div>
-          <div><h3 data-en="Unarmed Combat" data-si="අතින් සටන">Unarmed Combat</h3>
-            <p data-en="Strikes, holds, locks and footwork refined over generations." data-si="පරම්පරා ගණනාවක් පිරිපහදු වූ පහරදීම්, ග්‍රහණ සහ පාද චලන.">Strikes, holds, locks and footwork refined over generations.</p></div>
-        </div>
-        <div class="pillar">
-          <div class="ico">⚔️</div>
-          <div><h3 data-en="Traditional Weaponry" data-si="සාම්ප්‍රදායික ආයුධ">Traditional Weaponry</h3>
-            <p data-en="Disciplined training with staffs, swords and other classical weapons." data-si="දඬු, කඩු සහ අනෙකුත් සම්භාව්‍ය ආයුධ සමඟ විනයගත පුහුණුව.">Disciplined training with staffs, swords and other classical weapons.</p></div>
-        </div>
-        <div class="pillar">
-          <div class="ico">🧘</div>
-          <div><h3 data-en="Meditation &amp; Healing" data-si="භාවනා සහ සුව කිරීම">Meditation &amp; Healing</h3>
-            <p data-en="Breath, focus and traditional knowledge of the body for recovery and balance." data-si="සුවය සහ සමතුලිතතාව සඳහා හුස්ම, අවධානය සහ ශරීරය පිළිබඳ සාම්ප්‍රදායික දැනුම.">Breath, focus and traditional knowledge of the body for recovery and balance.</p></div>
-        </div>
+<aside id="shop" class="panel glass" aria-hidden="true" role="dialog" aria-label="Shop this zone">
+  <div class="p-head"><div><p class="eyebrow" id="shopEb"></p><h2 id="shopTitle"></h2></div><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="p-body" id="shopBody"></div>
+</aside>
+<aside id="bag" class="panel glass" aria-hidden="true" role="dialog" aria-label="Shopping bag">
+  <div class="p-head"><div><p class="eyebrow">Checkout counter</p><h2>Your Bag</h2></div><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="p-body">
+    <div id="bagItems"></div>
+    <div id="bagFoot">
+      <div class="promo"><input class="field" id="promoIn" placeholder="Promo code" aria-label="Promo code" autocapitalize="characters"><button class="ghost" id="promoBtn">APPLY</button></div>
+      <p id="promoMsg" class="note" style="text-align:left;margin-top:6px"></p>
+      <div class="totals">
+        <div><span>Subtotal</span><span id="tSub"></span></div>
+        <div class="disc" id="tDiscRow" hidden><span>Discount (RAVAGE10)</span><span id="tDisc"></span></div>
+        <div><span>Delivery</span><span>Confirmed on WhatsApp</span></div>
+        <div class="grand"><span>Total</span><span id="tTotal"></span></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= TRAINING ================= -->
-<section id="classes">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-en="Training Programs" data-si="පුහුණු වැඩසටහන්">Training Programs</span>
-      <h2 data-en="Choose Your Path" data-si="ඔබේ මඟ තෝරන්න">Choose Your Path</h2>
-      <p data-en="Three disciplines, taught step by step. Begin with the foundations and grow at your own pace."
-         data-si="පියවරෙන් පියවර ඉගැන්වෙන විෂය ක්ෂේත්‍ර තුනක්. පදනමෙන් ආරම්භ කර ඔබේ වේගයෙන් ඉදිරියට යන්න.">Three disciplines, taught step by step. Begin with the foundations and grow at your own pace.</p>
-      <div class="ornament"><span></span></div>
-    </div>
-    <div class="cards">
-      <article class="card reveal d1">
-        <span class="level" data-en="Beginner" data-si="ආරම්භක">Beginner</span>
-        <div class="icon">🦶</div>
-        <h3 data-en="Basic Footwork &amp; Defense" data-si="මූලික පාද චලන සහ ආරක්ෂණය">Basic Footwork &amp; Defense</h3>
-        <div class="si-sub" data-en="පාද චලන සහ ආරක්ෂණය" data-si="Basic Footwork &amp; Defense">පාද චලන සහ ආරක්ෂණය</div>
-        <p data-en="Build a strong foundation: stance, balance, movement and basic blocks and strikes."
-           data-si="ශක්තිමත් පදනමක් ගොඩනගන්න: සිටීම, සමබරතාව, චලනය සහ මූලික වැළැක්වීම් සහ පහරදීම්.">Build a strong foundation: stance, balance, movement and basic blocks and strikes.</p>
-        <ul>
-          <li data-en="Stances &amp; balance" data-si="සිටීම් සහ සමබරතාව">Stances &amp; balance</li>
-          <li data-en="Blocks, strikes &amp; evasion" data-si="වැළැක්වීම්, පහරදීම් සහ ඉවත්වීම">Blocks, strikes &amp; evasion</li>
-          <li data-en="Fitness &amp; flexibility" data-si="ශාරීරික යෝග්‍යතාව සහ නම්‍යශීලිත්වය">Fitness &amp; flexibility</li>
-        </ul>
-        <div class="meta"><span data-en="Mon · Wed · Fri" data-si="සඳු · බදා · සිකු">Mon · Wed · Fri</span><b>6:00 PM</b></div>
-      </article>
-      <article class="card reveal d2">
-        <span class="level" data-en="Intermediate" data-si="මධ්‍යම">Intermediate</span>
-        <div class="icon">⚔️</div>
-        <h3 data-en="Traditional Weaponry" data-si="ආයුධ හරඹ">Traditional Weaponry</h3>
-        <div class="si-sub" data-en="ආයුධ හරඹ" data-si="Traditional Weaponry">ආයුධ හරඹ</div>
-        <p data-en="Learn the classical weapons with proper discipline, control and respect for the art."
-           data-si="නිසි විනයක්, පාලනයක් සහ කලාව කෙරෙහි ගෞරවයක් ඇතිව සම්භාව්‍ය ආයුධ ඉගෙන ගන්න.">Learn the classical weapons with proper discipline, control and respect for the art.</p>
-        <ul>
-          <li data-en="Staff &amp; stick forms" data-si="දඬු සහ ලී ආයුධ රටා">Staff &amp; stick forms</li>
-          <li data-en="Sword &amp; shield drills" data-si="කඩුව සහ පලිහ පුහුණු">Sword &amp; shield drills</li>
-          <li data-en="Partner sparring (padded)" data-si="සහකරු සමඟ පුහුණුව (ආරක්ෂිත)">Partner sparring (padded)</li>
-        </ul>
-        <div class="meta"><span data-en="Tue · Thu" data-si="අඟහ · බ්‍රහ">Tue · Thu</span><b>6:30 PM</b></div>
-      </article>
-      <article class="card reveal d3">
-        <span class="level" data-en="All Levels" data-si="සියලු මට්ටම්">All Levels</span>
-        <div class="icon">🧘</div>
-        <h3 data-en="Meditation &amp; Healing" data-si="භාවනා සහ නිල ශාස්ත්‍රය">Meditation &amp; Healing</h3>
-        <div class="si-sub" data-en="භාවනා සහ නිල ශාස්ත්‍රය" data-si="Meditation &amp; Healing">භාවනා සහ නිල ශාස්ත්‍රය</div>
-        <p data-en="Calm the mind, control the breath and learn the traditional understanding of the body."
-           data-si="සිත සන්සුන් කර, හුස්ම පාලනය කර, ශරීරය පිළිබඳ සාම්ප්‍රදායික අවබෝධය ඉගෙන ගන්න.">Calm the mind, control the breath and learn the traditional understanding of the body.</p>
-        <ul>
-          <li data-en="Breathing &amp; focus" data-si="හුස්ම සහ අවධානය">Breathing &amp; focus</li>
-          <li data-en="Guided meditation" data-si="මඟ පෙන්වන භාවනා">Guided meditation</li>
-          <li data-en="Traditional body care" data-si="සාම්ප්‍රදායික ශරීර සුරැකුම">Traditional body care</li>
-        </ul>
-        <div class="meta"><span data-en="Sat" data-si="සෙනසුරාදා">Sat</span><b>7:00 AM</b></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ================= GALLERY ================= -->
-<section id="gallery">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-en="Gallery" data-si="ගැලරිය">Gallery</span>
-      <h2 data-en="Life at the Academy" data-si="ශාලාවේ ජීවිතය">Life at the Academy</h2>
-      <p data-en="Moments from training, demonstrations and ceremonies." data-si="පුහුණුව, ප්‍රදර්ශන සහ උත්සව අවස්ථාවන්.">Moments from training, demonstrations and ceremonies.</p>
-      <div class="ornament"><span></span></div>
-    </div>
-    <div class="gallery reveal">
-      <!-- REPLACE the src URLs below with your own photos. -->
-      <div class="g-item wide tall" data-caption="Training session"><img loading="lazy" src="https://picsum.photos/seed/angam1/900/900" alt="Training session"></div>
-      <div class="g-item" data-caption="Footwork drills"><img loading="lazy" src="https://picsum.photos/seed/angam2/600/500" alt="Footwork drills"></div>
-      <div class="g-item" data-caption="Weapons practice"><img loading="lazy" src="https://picsum.photos/seed/angam3/600/500" alt="Weapons practice"></div>
-      <div class="g-item" data-caption="Meditation"><img loading="lazy" src="https://picsum.photos/seed/angam4/600/500" alt="Meditation"></div>
-      <div class="g-item wide" data-caption="Public demonstration"><img loading="lazy" src="https://picsum.photos/seed/angam5/900/500" alt="Public demonstration"></div>
-      <div class="g-item" data-caption="Masters &amp; students"><img loading="lazy" src="https://picsum.photos/seed/angam6/600/500" alt="Masters and students"></div>
-      <div class="g-item" data-caption="Graduation ceremony"><img loading="lazy" src="https://picsum.photos/seed/angam7/600/500" alt="Graduation ceremony"></div>
-    </div>
-    <p class="gallery-note reveal">Replace the <code>src</code> of each image in the gallery section with your own photo URLs. To add a video, use a YouTube <code>&lt;iframe&gt;</code> inside any <code>.g-item</code>.</p>
-  </div>
-</section>
-
-<!-- ================= EVENTS ================= -->
-<section id="events">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-en="Events" data-si="උත්සව">Events</span>
-      <h2 data-en="Upcoming Demonstration" data-si="ඉදිරි ප්‍රදර්ශනය">Upcoming Demonstration</h2>
-      <div class="ornament"><span></span></div>
-    </div>
-    <div class="event-box reveal">
-      <div class="event-main">
-        <span class="badge" data-en="Open to the Public" data-si="සැමට විවෘතයි">Open to the Public</span>
-        <h2 data-en="Annual Angampora Exhibition" data-si="වාර්ෂික අංගම්පොර ප්‍රදර්ශනය">Annual Angampora Exhibition</h2>
-        <div class="si-sub" data-en="වාර්ෂික අංගම්පොර ප්‍රදර්ශනය" data-si="Annual Angampora Exhibition">වාර්ෂික අංගම්පොර ප්‍රදර්ශනය</div>
-        <p data-en="Watch our students and masters perform unarmed combat, weapon forms and traditional rituals. Bring your family and discover a living heritage."
-           data-si="අපගේ ශිෂ්‍යයන් සහ ගුරුවරුන් විසින් ඉදිරිපත් කරන අතින් සටන, ආයුධ රටා සහ සාම්ප්‍රදායික චාරිත්‍ර නරඹන්න. ඔබේ පවුලත් සමඟ පැමිණ ජීවමාන උරුමයක් අත්විඳින්න.">Watch our students and masters perform unarmed combat, weapon forms and traditional rituals. Bring your family and discover a living heritage.</p>
-        <a href="#contact" class="btn btn-gold" data-en="Reserve a Seat" data-si="ආසනයක් වෙන් කරන්න">Reserve a Seat</a>
-      </div>
-      <div class="event-details">
-        <!-- EDIT the date, time and location below -->
-        <div class="detail"><div class="ico">📅</div><div><small data-en="Date" data-si="දිනය">Date</small><strong data-en="Saturday, 20 February 2027" data-si="2027 පෙබරවාරි 20 වන සෙනසුරාදා">Saturday, 20 February 2027</strong></div></div>
-        <div class="detail"><div class="ico">🕓</div><div><small data-en="Time" data-si="වේලාව">Time</small><strong>4:00 PM – 7:00 PM</strong></div></div>
-        <div class="detail"><div class="ico">📍</div><div><small data-en="Location" data-si="ස්ථානය">Location</small><strong data-en="Your Venue Name, City, Sri Lanka" data-si="ඔබේ ස්ථානයේ නම, නගරය, ශ්‍රී ලංකාව">Your Venue Name, City, Sri Lanka</strong></div></div>
-        <!-- Replace the href with your real Google Maps link -->
-        <a class="btn btn-outline" id="mapBtn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Colombo+Sri+Lanka" data-en="View on Google Maps" data-si="Google Maps හි බලන්න">View on Google Maps</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CONTACT ================= -->
-<section id="contact">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-en="Contact &amp; Registration" data-si="සම්බන්ධ වන්න සහ ලියාපදිංචිය">Contact &amp; Registration</span>
-      <h2 data-en="Begin Your Journey" data-si="ඔබේ ගමන ආරම්භ කරන්න">Begin Your Journey</h2>
-      <p data-en="Visit us, call us, or send an inquiry. We welcome students of every age and background."
-         data-si="අප වෙත පැමිණෙන්න, අමතන්න, හෝ විමසුමක් එවන්න. සෑම වයසකම සහ පසුබිමකම ශිෂ්‍යයන් අපි සාදරයෙන් පිළිගනිමු.">Visit us, call us, or send an inquiry. We welcome students of every age and background.</p>
-      <div class="ornament"><span></span></div>
-    </div>
-    <div class="contact-grid">
-      <div class="contact-info reveal">
-        <h3 data-en="Academy Details" data-si="ශාලාවේ තොරතුරු">Academy Details</h3>
-        <p data-en="Come watch a class before you join. The first visit is always free." data-si="සම්බන්ධ වීමට පෙර පන්තියක් නරඹන්න. පළමු පැමිණීම සෑම විටම නොමිලේ.">Come watch a class before you join. The first visit is always free.</p>
-        <!-- EDIT: address, phone, email -->
-        <div class="info-row"><div class="ico">📍</div><div><small data-en="Address" data-si="ලිපිනය">Address</small>No. 00, Your Street,<br>Your City, Sri Lanka</div></div>
-        <div class="info-row"><div class="ico">📞</div><div><small data-en="Phone" data-si="දුරකථන">Phone</small><a href="tel:+94771234567">+94 77 123 4567</a></div></div>
-        <div class="info-row"><div class="ico">✉️</div><div><small>Email</small><a href="mailto:info@yourdomain.lk">info@yourdomain.lk</a></div></div>
-        <div class="info-row"><div class="ico">🕔</div><div><small data-en="Class Hours" data-si="පන්ති වේලාවන්">Class Hours</small><span data-en="Mon–Sat · 6:00 AM – 8:00 PM" data-si="සඳුදා–සෙනසුරාදා · පෙ.ව. 6:00 – ප.ව. 8:00">Mon–Sat · 6:00 AM – 8:00 PM</span></div></div>
-        <a class="btn btn-wa" id="waBtn" target="_blank" rel="noopener" href="https://wa.me/94771234567?text=Hello%2C%20I%27d%20like%20to%20know%20about%20Angampora%20classes." data-en="💬 Chat on WhatsApp" data-si="💬 WhatsApp හරහා කතා කරන්න">💬 Chat on WhatsApp</a>
-      </div>
-
-      <form id="inquiryForm" class="reveal d2" novalidate>
-        <h3 data-en="Student Inquiry" data-si="ශිෂ්‍ය විමසුම">Student Inquiry</h3>
-        <div class="row2">
-          <div class="field"><label for="fname" data-en="Full Name" data-si="සම්පූර්ණ නම">Full Name</label><input id="fname" name="name" type="text" required autocomplete="name"></div>
-          <div class="field"><label for="fphone" data-en="Phone" data-si="දුරකථන">Phone</label><input id="fphone" name="phone" type="tel" required autocomplete="tel"></div>
-        </div>
-        <div class="row2">
-          <div class="field"><label for="femail" data-en="Email (optional)" data-si="ඊමේල් (අත්‍යවශ්‍ය නොවේ)">Email (optional)</label><input id="femail" name="email" type="email" autocomplete="email"></div>
-          <div class="field"><label for="fage" data-en="Age" data-si="වයස">Age</label><input id="fage" name="age" type="number" min="5" max="90"></div>
-        </div>
-        <div class="field">
-          <label for="fprog" data-en="Program of Interest" data-si="කැමති වැඩසටහන">Program of Interest</label>
-          <select id="fprog" name="program">
-            <option value="Basic Footwork & Defense" data-en="Basic Footwork &amp; Defense" data-si="මූලික පාද චලන සහ ආරක්ෂණය">Basic Footwork &amp; Defense</option>
-            <option value="Traditional Weaponry" data-en="Traditional Weaponry" data-si="ආයුධ හරඹ">Traditional Weaponry</option>
-            <option value="Meditation & Healing" data-en="Meditation &amp; Healing" data-si="භාවනා සහ නිල ශාස්ත්‍රය">Meditation &amp; Healing</option>
-            <option value="Not sure yet" data-en="Not sure yet" data-si="තවම නිශ්චිත නැත">Not sure yet</option>
-          </select>
-        </div>
-        <div class="field"><label for="fmsg" data-en="Message" data-si="පණිවිඩය">Message</label><textarea id="fmsg" name="message"></textarea></div>
-        <button type="submit" class="btn btn-red" style="width:100%" data-en="Send Inquiry" data-si="විමසුම යවන්න">Send Inquiry</button>
-        <p class="form-note" data-en="Submitting opens WhatsApp with your details pre-filled, so no server is needed." data-si="යැවූ විට ඔබේ විස්තර සහිතව WhatsApp විවෘත වේ; සේවාදායකයක් අවශ්‍ය නැත.">Submitting opens WhatsApp with your details pre-filled, so no server is needed.</p>
-        <div class="form-ok" id="formOk" data-en="Please enter your name and phone number." data-si="කරුණාකර ඔබේ නම සහ දුරකථන අංකය ඇතුළත් කරන්න.">Please enter your name and phone number.</div>
+      <form id="orderForm" novalidate>
+        <h3>Delivery details</h3>
+        <input class="field" name="name" placeholder="Full name" autocomplete="name" aria-label="Full name">
+        <textarea class="field" name="address" rows="2" placeholder="Address" autocomplete="street-address" aria-label="Address"></textarea>
+        <input class="field" name="city" placeholder="City" autocomplete="address-level2" aria-label="City">
+        <input class="field" name="phone" type="tel" placeholder="Phone (07X XXX XXXX)" autocomplete="tel" aria-label="Phone">
+        <label class="radio"><input type="radio" name="payment" value="Cash on Delivery (COD)" checked> Cash on Delivery (COD)</label>
+        <label class="radio"><input type="radio" name="payment" value="Bank Transfer"> Bank Transfer</label>
+        <p id="formErr" class="err" role="alert"></p>
+        <button class="primary" type="submit">Complete Order</button>
+        <p class="note">Your order is sent to us on WhatsApp and confirmed once we reply.</p>
       </form>
     </div>
   </div>
-</section>
+</aside>
+<div id="toast" class="glass" role="status"></div>
+<div id="loader"><p>BUILDING THE STORE…</p></div>
+<div id="fail"><p id="failMsg"></p></div>
 
-<!-- ================= FOOTER ================= -->
-<footer>
-  <div class="container">
-    <div class="logo">ANGAMPORA ACADEMY</div>
-    <p class="quote" data-en="“Strength of body, discipline of mind, honour of heritage.”" data-si="“කයේ ශක්තිය, සිතේ විනය, උරුමයේ ගෞරවය.”">“Strength of body, discipline of mind, honour of heritage.”</p>
-    <div class="socials">
-      <!-- Replace # with your social links -->
-      <a href="#" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg></a>
-      <a href="#" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.2 6a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/></svg></a>
-      <a href="#" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
-      <a href="#" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.1v13.2a2.9 2.9 0 1 1-2-2.8V9.2a6 6 0 1 0 5.1 5.9V8.6a7.4 7.4 0 0 0 4.3 1.4V6.9a4.3 4.3 0 0 1-4.3-4.9z"/></svg></a>
-    </div>
-    <nav class="foot-links">
-      <a href="#home" data-en="Home" data-si="මුල් පිටුව">Home</a>
-      <a href="#history" data-en="History" data-si="ඉතිහාසය">History</a>
-      <a href="#classes" data-en="Training" data-si="පුහුණුව">Training</a>
-      <a href="#gallery" data-en="Gallery" data-si="ගැලරිය">Gallery</a>
-      <a href="#contact" data-en="Contact" data-si="සම්බන්ධ වන්න">Contact</a>
-    </nav>
-    <p class="copy">© <span id="year">2026</span> Angampora Academy · <span data-en="All rights reserved." data-si="සියලුම හිමිකම් ඇවිරිණි.">All rights reserved.</span></p>
-  </div>
-</footer>
+<script type="module">
+/* ============ SETTINGS ============ */
+const CONFIG = { whatsapp: "94705650921", promo: { code: "RAVAGE10", rate: 0.10 } };
+const SIZES = ["S", "M", "L", "XL"];
+const FABRIC = "Breathable, sweat-wicking fabric engineered for ultimate performance.";
+const SW = { white: ["White", "#f3f3f1"], grey: ["Heather Grey", "#9b9da1"], navy: ["Navy Blue", "#1c2b52"], black: ["Black", "#151517"] };
+const ALL4 = ["white", "grey", "navy", "black"];
+// view: f = focus point, o = camera offset. pin = 3D position of the floating tag. Prices are LKR.
+const ZONES = {
+  tees: { label: "PERFORMANCE TEES", title: "Performance Tees", eb: "Core collection", pin: [-4.4, 2.8, -5.2], h: 46,
+    f: [-4.4, 1.4, -5.2], o: [3.2, 2.4, 6.6],
+    products: [{ id: "t-perf", name: "Ravage Performance Tee", price: 1900, kind: "tee", colors: ALL4 }] },
+  perf: { label: "TRAINING", title: "Training", eb: "Built to move", pin: [-7.2, 2.8, -0.7], h: 42,
+    f: [-7.2, 1.4, -0.7], o: [6.6, 2.6, 3.4],
+    products: [{ id: "p-train", name: "Ravage Training Tee", price: 2200, kind: "tee", colors: ["navy", "black", "grey"] },
+               { id: "p-hood", name: "Ravage Zip Hoodie", price: 4900, kind: "hoodie", colors: ["black", "grey", "navy"] }] },
+  new: { label: "NEW DROPS", title: "New Drops", eb: "Just dropped", pin: [0.5, 1.7, 0.2], h: 50,
+    f: [0.6, 0.9, 0.2], o: [4.6, 5.2, 5.6],
+    products: [{ id: "n-over", name: "Ravage Oversized Street Tee", price: 2400, kind: "tee", colors: ["white", "black", "grey"] },
+               { id: "n-perf", name: "Ravage Performance Tee", price: 1900, kind: "tee", colors: ALL4 }] },
+  checkout: { label: "CHECKOUT", title: "Checkout", eb: "", pin: [5.4, 2.1, -4.7], h: 44, f: [5.4, 1.1, -4.6], o: [-1.0, 3.0, 6.4], products: [] }
+};
+const PRODUCTS = Object.values(ZONES).flatMap(z => z.products);
+const findProduct = id => PRODUCTS.find(p => p.id === id);
 
-<script>
-(function(){
-  var body = document.body;
-  var langBtn = document.getElementById('langBtn');
-  var lang = 'en';
+/* ============ HELPERS ============ */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const money = n => "Rs " + n.toLocaleString("en-LK", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const rnd = (a, b) => a + Math.random() * (b - a);
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let toastTimer;
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2800); }
+function fail(m) { $("#loader").remove(); $("#failMsg").textContent = m; $("#fail").style.display = "grid"; }
 
-  /* ---------- Language toggle ---------- */
-  function applyLang(l){
-    lang = l;
-    document.documentElement.lang = l === 'si' ? 'si' : 'en';
-    body.classList.toggle('si', l === 'si');
-    document.querySelectorAll('[data-en]').forEach(function(el){
-      var txt = el.getAttribute('data-' + l);
-      if (txt !== null) el.innerHTML = txt;
-    });
-    langBtn.textContent = l === 'si' ? 'English' : 'සිංහල';
-    try { localStorage.setItem('angampora-lang', l); } catch(e){}
+/* ============ THREE.JS ============ */
+let THREE, OrbitControls, renderer;
+try {
+  THREE = await import("three");
+  ({ OrbitControls } = await import("three/addons/controls/OrbitControls.js"));
+} catch (e) { fail("The 3D engine could not be loaded. Check your internet connection and reload."); throw e; }
+try { renderer = new THREE.WebGLRenderer({ canvas: $("#stage"), antialias: true, powerPreference: "high-performance" }); }
+catch (e) { fail("Your browser or device can't run 3D graphics (WebGL). Try another browser."); throw e; }
+const V3 = THREE.Vector3;
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+renderer.setSize(innerWidth, innerHeight, false);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x121316);
+const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.5, 400);
+const world = new THREE.Group(); scene.add(world);
+
+/* ---- procedural textures ---- */
+function canvasTex(w, h, draw, rep) {
+  const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); }
+  return t;
+}
+function speckle(g, w, h, n, base) {
+  for (let i = 0; i < n; i++) { const v = (base + Math.random() * 60) | 0; g.fillStyle = `rgba(${v},${v - 2},${v - 5},.10)`; g.fillRect(Math.random() * w, Math.random() * h, rnd(1, 3), rnd(1, 3)); }
+  for (let i = 0; i < 36; i++) {
+    const x = Math.random() * w, y = Math.random() * h, r = rnd(30, 90), gr = g.createRadialGradient(x, y, 0, x, y, r);
+    gr.addColorStop(0, "rgba(255,255,255,.05)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2);
   }
-  langBtn.addEventListener('click', function(){ applyLang(lang === 'en' ? 'si' : 'en'); });
-  try {
-    var saved = localStorage.getItem('angampora-lang');
-    if (saved === 'si') applyLang('si');
-  } catch(e){}
-
-  /* ---------- Mobile menu ---------- */
-  var menuBtn = document.getElementById('menuBtn');
-  var navLinks = document.getElementById('navLinks');
-  function closeMenu(){ navLinks.classList.remove('open'); menuBtn.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }
-  menuBtn.addEventListener('click', function(){
-    var open = navLinks.classList.toggle('open');
-    menuBtn.classList.toggle('open', open);
-    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+const concreteTex = canvasTex(512, 512, (g, w, h) => { g.fillStyle = "#8c8a86"; g.fillRect(0, 0, w, h); speckle(g, w, h, 9000, 90); g.strokeStyle = "rgba(30,30,30,.55)"; g.lineWidth = 3; g.strokeRect(0, 0, w, h); }, [8, 6]);
+const padTex = canvasTex(512, 512, (g, w, h) => { g.fillStyle = "#5f5e5c"; g.fillRect(0, 0, w, h); speckle(g, w, h, 7000, 60); g.strokeStyle = "rgba(10,10,10,.5)"; g.lineWidth = 3; g.strokeRect(0, 0, w, h); }, [9, 7]);
+const panelTex = canvasTex(512, 512, (g, w, h) => { g.fillStyle = "#58595c"; g.fillRect(0, 0, w, h); speckle(g, w, h, 8000, 70); g.strokeStyle = "rgba(0,0,0,.55)"; g.lineWidth = 4; g.strokeRect(0, 0, w, h); }, [2.5, 3.6]);
+const wallTex = canvasTex(256, 256, (g, w, h) => { g.fillStyle = "#8f8d89"; g.fillRect(0, 0, w, h); speckle(g, w, h, 2500, 120); });
+const glowTex = canvasTex(128, 128, (g, w) => { const r = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = r; g.fillRect(0, 0, w, w); });
+function textTex(text, w, h, font, color, bg, space) {
+  return canvasTex(w, h, g => {
+    if (bg) { g.fillStyle = bg; g.fillRect(0, 0, w, h); }
+    g.font = font; g.fillStyle = color; g.textBaseline = "middle";
+    const ws = [...text].map(c => g.measureText(c).width), total = ws.reduce((a, b) => a + b, 0) + space * (text.length - 1);
+    let x = (w - total) / 2; [...text].forEach((c, i) => { g.fillText(c, x, h / 2 + 4); x += ws[i] + space; });
   });
-  navLinks.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+}
 
-  /* ---------- Scroll reveal ---------- */
-  var reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach(function(el){ io.observe(el); });
+/* ---- materials ---- */
+const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.85, metalness: 0, ...o });
+const WARM = 0xffd29a;
+const M = {
+  floor: std(0xffffff, { map: concreteTex, roughness: 0.42 }), pad: std(0xffffff, { map: padTex, roughness: 0.9 }),
+  wall: std(0xffffff, { map: wallTex, roughness: 0.95 }), panel: std(0xffffff, { map: panelTex, roughness: 0.9 }),
+  black: std(0x16171a, { roughness: 0.5, metalness: 0.45 }), steel: std(0x8d9096, { roughness: 0.35, metalness: 0.8 }),
+  dark: std(0x2a2b2f, { roughness: 0.75 }), counter: std(0xb4b2ad, { roughness: 0.4 }), table: std(0xa9a7a2, { roughness: 0.7 }),
+  mann: std(0xd7d4cd, { roughness: 0.45 }), kraft: std(0xb48a5a, { roughness: 0.9 }),
+  led: new THREE.MeshBasicMaterial({ color: WARM, toneMapped: false }), lens: new THREE.MeshBasicMaterial({ color: 0xfff0d6, toneMapped: false }),
+  lane: new THREE.MeshBasicMaterial({ color: 0xe9e6df, transparent: true, opacity: 0.55 }),
+  glass: new THREE.MeshPhysicalMaterial({ color: 0xaec6d8, transparent: true, opacity: 0.16, roughness: 0.05, side: THREE.DoubleSide, depthWrite: false })
+};
+const gmat = {};
+const gm = (k, s = 1) => gmat[k + s] ??= std(new THREE.Color(SW[k][1]).multiplyScalar(s), { roughness: 0.93 });
+
+/* ---- mesh helpers ---- */
+const geoCache = new Map();
+const boxGeo = (w, h, d) => { const k = [w, h, d].join(); if (!geoCache.has(k)) geoCache.set(k, new THREE.BoxGeometry(w, h, d)); return geoCache.get(k); };
+let curZone = null; const pickables = [];
+function put(p, mesh, o = {}) {
+  mesh.castShadow = o.cast ?? true; mesh.receiveShadow = o.recv ?? true;
+  if (curZone && o.pick !== false) { mesh.userData.zone = curZone; pickables.push(mesh); }
+  p.add(mesh); return mesh;
+}
+const box = (p, w, h, d, m, x = 0, y = 0, z = 0, o) => { const me = new THREE.Mesh(boxGeo(w, h, d), m); me.position.set(x, y, z); return put(p, me, o); };
+const cyl = (p, rt, rb, h, m, x = 0, y = 0, z = 0, seg = 16, o) => { const me = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), m); me.position.set(x, y, z); return put(p, me, o); };
+const cap = (p, r, l, m, x, y, z) => { const me = new THREE.Mesh(new THREE.CapsuleGeometry(r, l, 4, 10), m); me.position.set(x, y, z); return put(p, me); };
+function grp(p, x = 0, y = 0, z = 0, ry = 0) { const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; p.add(g); return g; }
+const led = (p, w, h, d, x, y, z) => box(p, w, h, d, M.led, x, y, z, { cast: false, recv: false, pick: false });
+function glowPlane(x, z, w, d, op = 0.35) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: glowTex, color: WARM, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+  m.rotation.x = -Math.PI / 2; m.position.set(x, 0.012, z); m.renderOrder = 1; world.add(m);
+}
+
+/* ---- clothing ---- */
+const gGeo = {};
+function garmentGeo(kind) {
+  if (gGeo[kind]) return gGeo[kind];
+  const s = new THREE.Shape();
+  if (kind === "hoodie") {
+    s.moveTo(-0.2, 0); s.lineTo(-0.5, -0.08); s.lineTo(-0.9, -0.5); s.lineTo(-1.02, -1.15); s.lineTo(-0.82, -1.17); s.lineTo(-0.62, -0.62); s.lineTo(-0.54, -1.28);
+    s.lineTo(0.54, -1.28); s.lineTo(0.62, -0.62); s.lineTo(0.82, -1.17); s.lineTo(1.02, -1.15); s.lineTo(0.9, -0.5); s.lineTo(0.5, -0.08); s.lineTo(0.2, 0); s.quadraticCurveTo(0, -0.2, -0.2, 0);
   } else {
-    reveals.forEach(function(el){ el.classList.add('visible'); });
+    s.moveTo(-0.17, 0); s.lineTo(-0.46, -0.1); s.lineTo(-0.86, -0.38); s.lineTo(-0.72, -0.6); s.lineTo(-0.47, -0.46); s.lineTo(-0.43, -1.15); s.lineTo(0.43, -1.15);
+    s.lineTo(0.47, -0.46); s.lineTo(0.72, -0.6); s.lineTo(0.86, -0.38); s.lineTo(0.46, -0.1); s.lineTo(0.17, 0); s.quadraticCurveTo(0, -0.24, -0.17, 0);
   }
-
-  /* ---------- Active nav link ---------- */
-  var sections = ['home','history','classes','gallery','contact'].map(function(id){ return document.getElementById(id); });
-  var links = navLinks.querySelectorAll('a');
-  function onScroll(){
-    var y = window.scrollY + 120, current = 'home';
-    sections.forEach(function(s){ if (s && s.offsetTop <= y) current = s.id; });
-    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+  const g = new THREE.ExtrudeGeometry(s, { depth: 0.1, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.025, bevelSegments: 2, curveSegments: 6 });
+  g.translate(0, 0, -0.05); return (gGeo[kind] = g);
+}
+const hookGeo = new THREE.TorusGeometry(0.05, 0.009, 6, 12, Math.PI * 1.5), collarGeo = new THREE.TorusGeometry(0.17, 0.024, 6, 14, Math.PI);
+function hang(parent, kind, ck, x, y, sc = 0.5) {
+  const g = grp(parent, x, y, 0);
+  const hook = new THREE.Mesh(hookGeo, M.steel); hook.position.y = 0.06; hook.rotation.z = Math.PI * 0.25 + 0.4; put(g, hook, { cast: false });
+  const body = new THREE.Mesh(garmentGeo(kind), gm(ck)); body.scale.setScalar(sc); body.position.y = -0.05; put(g, body);
+  const col = new THREE.Mesh(collarGeo, gm(ck, 0.7)); col.rotation.z = Math.PI; col.scale.set(sc, sc * 0.65, sc); col.position.set(0, -0.05, 0.05); put(g, col, { cast: false });
+  if (kind === "hoodie") {
+    const hood = new THREE.Mesh(new THREE.SphereGeometry(0.2, 14, 10), gm(ck, 0.82)); hood.scale.set(1.5 * sc * 2, 0.75 * sc * 2, 0.55 * sc * 2); hood.position.set(0, -0.02, -0.1 * sc * 2); put(g, hood);
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+}
+function stack(p, x, y, z, colors, w = 0.8, d = 0.6) {
+  let yy = y; colors.forEach(c => { const m = box(p, w, 0.1, d, gm(c), x + rnd(-0.02, 0.02), yy + 0.05, z + rnd(-0.02, 0.02)); m.rotation.y = rnd(-0.06, 0.06); yy += 0.1; });
+}
+// Running-pose athletic mannequin on a podium
+function runner(x, z, ry, top, bot) {
+  const g = grp(world, x, 0.25, z, ry);
+  cyl(g, 0.45, 0.45, 0.05, M.black, 0, 0.025, 0, 24);
+  cyl(g, 0.014, 0.014, 0.9, M.steel, 0, 0.5, -0.12, 8);
+  const b = grp(g, 0, 0.05, 0); b.rotation.x = 0.2;
+  const limb = (px, py, a, k, r, l1, l2, m, hand) => {
+    const h = grp(b, px, py, 0); h.rotation.x = a; cap(h, r, l1, m, 0, -l1 / 2 - r, 0);
+    const kn = grp(h, 0, -l1 - r * 2, 0); kn.rotation.x = k; cap(kn, r * 0.85, l2, hand ? M.mann : m, 0, -l2 / 2 - r, 0);
+  };
+  limb(-0.1, 0.98, -0.85, 1.0, 0.085, 0.3, 0.32, gm(bot)); limb(0.1, 0.98, 0.55, 1.3, 0.085, 0.3, 0.32, gm(bot));
+  limb(-0.27, 1.55, 0.9, -1.5, 0.055, 0.22, 0.22, gm(top), true); limb(0.27, 1.55, -0.9, -1.5, 0.055, 0.22, 0.22, gm(top), true);
+  const torso = cap(b, 0.19, 0.4, gm(top), 0, 1.3, 0); torso.scale.z = 0.62;
+  cyl(b, 0.055, 0.06, 0.14, M.mann, 0, 1.72, 0, 10);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 12), M.mann); head.scale.set(0.85, 1.12, 0.95); head.position.y = 1.87; put(b, head);
+}
 
-  /* ---------- Gallery image fallback ---------- */
-  document.querySelectorAll('.g-item img').forEach(function(img){
-    img.addEventListener('error', function(){ img.style.display = 'none'; });
+/* ---- furniture ---- */
+function rack(x, z, ry, len, railY, shelf) {
+  const g = grp(world, x, 0, z, ry);
+  [-len / 2, len / 2].forEach(px => { box(g, 0.07, 2.5, 0.07, M.black, px, 1.25, 0); box(g, 0.08, 0.05, 1.0, M.black, px, 0.025, 0); });
+  cyl(g, 0.028, 0.028, len, M.steel, 0, railY, 0, 10).rotation.z = Math.PI / 2;
+  box(g, len, 0.06, 0.06, M.black, 0, 2.48, 0);
+  if (shelf) { box(g, len, 0.05, 0.55, M.black, 0, 2.36, -0.1); led(g, len - 0.1, 0.03, 0.03, 0, 2.31, 0.15); }
+  return g;
+}
+function table(x, z, w, d, h) {
+  const g = grp(world, x, 0, z);
+  box(g, w, 0.07, d, M.table, 0, h, 0); box(g, w - 0.2, 0.04, d - 0.2, M.table, 0, h * 0.38, 0);
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, c]) => box(g, 0.05, h, 0.05, M.black, a * (w / 2 - 0.05), h / 2, c * (d / 2 - 0.05)));
+  return g;
+}
+function trackHead(x, y, z, tx, ty, tz) {
+  const o = grp(world, x, y, z); box(o, 0.04, 0.18, 0.04, M.black, 0, 0.1, 0, { cast: false, pick: false });
+  const i = new THREE.Group(); i.position.y = -0.04; o.add(i); i.lookAt(tx, ty, tz);
+  const b = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.07, 0.3, 12), M.black); b.rotation.x = Math.PI / 2; b.position.z = 0.15; put(i, b, { pick: false });
+  const l = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.062, 0.01, 12), M.lens); l.rotation.x = Math.PI / 2; l.position.z = 0.305; i.add(l);
+}
+function spot(x, y, z, tx, ty, tz, I, a = 0.62) {
+  const l = new THREE.SpotLight(0xffe2bb, I, 18, a, 0.7, 2); l.position.set(x, y, z); l.target.position.set(tx, ty, tz); world.add(l, l.target);
+}
+
+/* ============ BUILD THE STORE ============ */
+{ const m = new THREE.Mesh(new THREE.PlaneGeometry(40, 34), new THREE.MeshBasicMaterial({ map: glowTex, color: 0, transparent: true, opacity: 0.6, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.y = -0.8; world.add(m); }
+box(world, 18.6, 0.5, 14.6, M.pad, 0, -0.5, 0, { pick: false });
+box(world, 17, 0.5, 13, M.floor, 0, -0.25, 0, { cast: false, pick: false });
+// running-track lane markings near the entrance
+[3.0, 3.6, 4.2, 4.8].forEach(z => { const m = new THREE.Mesh(boxGeo(11.5, 0.004, 0.06), M.lane); m.position.set(1.2, 0.006, z); world.add(m); });
+box(world, 17, 4.2, 0.4, M.wall, 0, 2.1, -6.2);
+box(world, 0.4, 4.2, 12.4, M.wall, -8.2, 2.1, 0);
+box(world, 0.4, 1.15, 12.4, M.wall, 8.2, 0.575, 0);
+box(world, 0.46, 0.06, 12.46, M.steel, 8.2, 1.18, 0, { pick: false });
+box(world, 0.5, 4.2, 0.5, M.wall, 8.2, 2.1, 6.2); box(world, 0.5, 4.2, 0.5, M.wall, -8.2, 2.1, 6.2);
+box(world, 5.8, 4.0, 0.06, M.panel, 5.1, 2.0, -5.97, { pick: false });
+led(world, 5.8, 0.04, 0.05, 5.1, 4.02, -5.92);
+{ // glowing wall sign behind the counter
+  const s = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 0.8), new THREE.MeshBasicMaterial({ map: textTex("RAVAGE", 1024, 228, "italic 700 150px Oswald, Impact, sans-serif", "#ffffff", "#0e0e10", 26), toneMapped: false }));
+  s.position.set(5.4, 3.1, -5.88); world.add(s);
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(5, 1.8), new THREE.MeshBasicMaterial({ map: glowTex, color: WARM, transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+  halo.position.set(5.4, 3.1, -5.85); world.add(halo);
+}
+{ const d = cyl(world, 0.36, 0.36, 7, M.steel, -4.2, 3.7, -5.4, 20, { pick: false }); d.rotation.z = Math.PI / 2; }
+{ // glass storefront at z = +6 with a door gap
+  const G = grp(world, 0, 0, 6);
+  box(G, 16, 0.18, 0.18, M.black, 0, 0.09, 0, { pick: false }); box(G, 16, 0.2, 0.18, M.black, 0, 4.1, 0, { pick: false }); box(G, 1.8, 0.14, 0.18, M.black, -0.3, 2.7, 0, { pick: false });
+  [-8, -6, -4, -2.2, -1.2, 0.6, 2, 4, 6, 8].forEach(x => box(G, 0.12, 4.2, 0.16, M.black, x, 2.1, 0, { pick: false }));
+  const pane = (a, b, y0, y1) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(b - a, y1 - y0), M.glass); m.position.set((a + b) / 2, (y0 + y1) / 2, 0); m.renderOrder = 2; G.add(m); };
+  [[-8, -6], [-6, -4], [-4, -2.2], [-2.2, -1.2], [0.6, 2], [2, 4], [4, 6], [6, 8]].forEach(([a, b]) => pane(a, b, 0.18, 4.1));
+  pane(-1.2, 0.6, 2.7, 4.1); pane(-1.17, -0.33, 0.18, 2.7); pane(-0.27, 0.57, 0.18, 2.7);
+  box(G, 0.04, 0.9, 0.05, M.steel, -0.38, 1.1, 0.05, { pick: false }); box(G, 0.04, 0.9, 0.05, M.steel, -0.22, 1.1, 0.05, { pick: false });
+}
+// PERFORMANCE TEES: back wall rack with white / grey / navy / black tees
+curZone = "tees";
+{
+  const r = rack(-4.4, -5.25, 0, 5.6, 1.78, true);
+  ["white", "grey", "navy", "black", "white", "navy"].forEach((c, i) => hang(r, "tee", c, -2.1 + i * 0.84, 1.78));
+  stack(r, -1.7, 2.38, -0.1, ["white", "grey", "navy"]); stack(r, -0.2, 2.38, -0.1, ["black", "navy", "grey"]); stack(r, 1.4, 2.38, -0.1, ["grey", "white", "black"]);
+  glowPlane(-4.4, -4.6, 6, 1.8, 0.18);
+}
+// TRAINING: left wall rack + running mannequins at the glass
+curZone = "perf";
+{
+  const r = rack(-7.35, -0.7, Math.PI / 2, 5.4, 1.78, true);
+  ["navy", "black", "grey", "black", "navy"].forEach((c, i) => hang(r, i % 2 ? "hoodie" : "tee", c, -1.9 + i * 0.95, 1.78, 0.46));
+  stack(r, -1.4, 2.38, -0.1, ["grey", "navy"], 0.7, 0.5); stack(r, 0.2, 2.38, -0.1, ["black", "grey", "navy"], 0.7, 0.5); stack(r, 1.7, 2.38, -0.1, ["navy", "black"], 0.7, 0.5);
+  glowPlane(-6.7, -0.7, 1.8, 6, 0.18);
+  box(world, 3.2, 0.25, 1.7, M.dark, -5.0, 0.125, 4.7); box(world, 2.8, 0.25, 1.7, M.dark, 4.3, 0.125, 4.7);
+  runner(-5.6, 4.7, 0.5, "grey", "black"); runner(-4.3, 4.7, 0.3, "navy", "black"); runner(3.7, 4.7, 0.4, "navy", "grey"); runner(4.9, 4.7, 0.6, "grey", "navy");
+  led(world, 3.2, 0.03, 0.03, -5.0, 0.03, 5.56); led(world, 2.8, 0.03, 0.03, 4.3, 0.03, 5.56);
+}
+// NEW DROPS: display tables with folded tees + wall shelf
+curZone = "new";
+{
+  const t1 = table(-0.9, -0.5, 2.8, 1.3, 0.92);
+  stack(t1, -0.85, 0.96, 0, ["white", "white", "grey", "navy"]); stack(t1, 0.1, 0.96, 0, ["navy", "grey", "navy", "black"]); stack(t1, 1.0, 0.96, 0, ["black", "black", "grey"], 0.7, 0.55);
+  stack(t1, -0.5, 0.375, 0, ["white", "grey", "black", "navy"], 0.8, 0.55); stack(t1, 0.7, 0.375, 0, ["navy", "white", "grey"], 0.8, 0.55);
+  const t2 = table(1.9, 1.5, 2.5, 1.2, 0.78);
+  stack(t2, -0.7, 0.82, 0, ["white", "grey", "black", "navy"], 0.75, 0.55); stack(t2, 0.35, 0.82, 0, ["grey", "navy", "black"], 0.75, 0.55); stack(t2, 0.95, 0.32, 0, ["black", "white", "black"], 0.7, 0.55);
+  glowPlane(0.5, 0.4, 6, 3.4, 0.14);
+  const S = grp(world, 0.7, 0, -5.55);
+  [-1.4, 1.4].forEach(x => box(S, 0.06, 3.0, 0.5, M.black, x, 1.5, 0));
+  [0.5, 1.2, 1.9, 2.6].forEach((y, i) => {
+    box(S, 2.86, 0.05, 0.5, M.black, 0, y, 0); led(S, 2.7, 0.025, 0.03, 0, y - 0.05, 0.23);
+    if (i < 3) { stack(S, -0.9, y + 0.025, 0, ["white", "navy", "grey"], 0.7, 0.4); stack(S, 0.1, y + 0.025, 0, ["black", "grey"], 0.7, 0.4); stack(S, 1.0, y + 0.025, 0, ["navy", "white", "black"], 0.7, 0.4); }
   });
-
-  /* ---------- Inquiry form -> WhatsApp ---------- */
-  var WHATSAPP_NUMBER = '94771234567'; // EDIT: country code + number, no + or spaces
-  var form = document.getElementById('inquiryForm');
-  var ok = document.getElementById('formOk');
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var name = form.name.value.trim(), phone = form.phone.value.trim();
-    if (!name || !phone){ ok.style.display = 'block'; return; }
-    ok.style.display = 'none';
-    var lines = [
-      'New Angampora inquiry',
-      'Name: ' + name,
-      'Phone: ' + phone,
-      form.email.value.trim() ? 'Email: ' + form.email.value.trim() : '',
-      form.age.value ? 'Age: ' + form.age.value : '',
-      'Program: ' + form.program.value,
-      form.message.value.trim() ? 'Message: ' + form.message.value.trim() : ''
-    ].filter(Boolean).join('\n');
-    window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines), '_blank', 'noopener');
+}
+// CHECKOUT: concrete counter, POS terminal, shopping bags
+curZone = "checkout";
+{
+  const C = grp(world, 5.4, 0, -4.5);
+  box(C, 4.4, 1.0, 1.1, M.dark, 0, 0.5, 0); box(C, 4.4, 0.92, 0.05, M.counter, 0, 0.5, 0.58); box(C, 4.7, 0.06, 1.3, M.counter, 0, 1.03, 0);
+  led(C, 4.4, 0.03, 0.03, 0, 0.05, 0.62); led(C, 4.4, 0.025, 0.03, 0, 0.99, 0.62);
+  box(C, 0.5, 0.03, 0.34, M.black, -0.9, 1.08, 0.05); box(C, 0.05, 0.26, 0.05, M.black, -0.9, 1.22, 0);
+  box(C, 0.46, 0.3, 0.03, M.black, -0.9, 1.42, 0).rotation.x = -0.18;
+  box(C, 0.36, 0.2, 0.012, std(0x1b3a5c, { emissive: 0x1b3a5c, emissiveIntensity: 0.8 }), -0.9, 1.42, 0.02).rotation.x = -0.18;
+  [[1.5, 0.12, 0], [1.95, -0.1, 1], [2.0, 0.28, 0]].forEach(([x, z, k]) => {
+    const b = box(C, 0.36, 0.5, 0.2, k ? M.black : M.kraft, x, 1.33, z); b.rotation.y = rnd(-0.3, 0.3);
+    const h = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.008, 5, 10, Math.PI), M.black); h.position.set(x, 1.58, z); put(C, h, { cast: false });
   });
+  box(world, 4.6, 0.95, 0.5, M.dark, 5.4, 0.475, -5.65); led(world, 4.4, 0.025, 0.03, 5.4, 0.97, -5.38);
+  glowPlane(5.4, -3.8, 5, 1.6, 0.3);
+  const pl = new THREE.PointLight(WARM, 10, 6, 2); pl.position.set(5.4, 0.35, -3.6); world.add(pl);
+}
+curZone = null;
+// track lighting
+[-7, 0, 7].forEach(x => box(world, 0.05, 0.05, 2.8, M.black, x, 3.95, -4.6, { cast: false, pick: false }));
+box(world, 14.2, 0.07, 0.07, M.black, 0, 3.95, -3.2, { cast: false, pick: false });
+box(world, 0.07, 0.07, 5.6, M.black, -5.8, 3.95, -0.25, { cast: false, pick: false });
+[[-6.5, -4.4, -5.2], [-4.4, -4.4, -5.2], [-2.3, -4.4, -5.2], [0.0, 0.7, -5.3], [1.8, 1.0, 0.2], [3.6, 3.8, 1.0], [6.8, 5.4, -4.7], [4.2, 5.4, -4.7]].forEach(([x, tx, tz]) => trackHead(x, 3.9, -3.2, tx, 1.2, tz));
+[-2.4, -0.6, 1.3, 3.1].forEach((z, i) => trackHead(-5.8, 3.9, z, -7.2, 1.3, z - 0.2 * i));
 
-  document.getElementById('year').textContent = new Date().getFullYear();
-})();
+/* ============ LIGHTING ============ */
+scene.add(new THREE.HemisphereLight(0x9aa6bd, 0x2b2824, 0.7));
+const sun = new THREE.DirectionalLight(0xfff1de, 1.05);
+sun.position.set(9, 15, 7); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 10, bottom: -10, near: 2, far: 45 });
+sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03; world.add(sun, sun.target);
+spot(-4.4, 3.9, -3.2, -4.4, 1.0, -5.3, 70); spot(-5.8, 3.9, -0.7, -7.2, 1.0, -0.7, 60); spot(0.5, 3.9, -3.2, 0.5, 0.6, 0.4, 85, 0.7);
+spot(5.8, 3.9, -3.2, 5.4, 1.0, -4.8, 70); spot(-4.6, 3.6, 1.8, -4.8, 1.2, 4.7, 60); spot(4.4, 3.6, 2.2, 4.3, 1.2, 4.7, 50);
+
+/* ============ CAMERA ============ */
+const controls = new OrbitControls(camera, renderer.domElement);
+Object.assign(controls, { enableDamping: true, dampingFactor: 0.07, minDistance: 3, maxDistance: 110, maxPolarAngle: Math.PI / 2 - 0.03, screenSpacePanning: true, panSpeed: 0.8, rotateSpeed: 0.7 });
+const panMin = new V3(-9, 0, -7), panMax = new V3(9, 4, 7);
+const homeView = () => { const a = innerWidth / innerHeight, d = Math.max(23.5, 31 / a); return { pos: new V3(1, 0.92, 1).normalize().multiplyScalar(d).add(new V3(0, 1, 0)), target: new V3(0, 1, 0) }; };
+const planView = () => { const a = innerWidth / innerHeight, d = Math.max(25, 32 / a); return { pos: new V3(0, d, 0.001), target: new V3(0, 0, 0) }; };
+let tween = null, spin = null;
+const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+function flyTo(pos, target, dur = 1.2) { spin = null; tween = { t: 0, dur: reduced ? 0.01 : dur, p0: camera.position.clone(), t0: controls.target.clone(), p1: pos.clone(), t1: target.clone() }; }
+controls.addEventListener("start", () => { tween = null; spin = null; hideHint(); });
+function flyZone(k) { const z = ZONES[k], f = new V3(...z.f); flyTo(f.clone().add(new V3(...z.o)), f); }
+function zoomBy(k) {
+  const dir = camera.position.clone().sub(controls.target);
+  flyTo(controls.target.clone().add(dir.setLength(THREE.MathUtils.clamp(dir.length() * k, controls.minDistance, controls.maxDistance))), controls.target.clone(), 0.6);
+}
+function startSpin() { tween = null; spin = { done: 0 }; }
+// panels push the 3D scene aside so the rack stays visible
+let offX = 0, offY = 0, tOffX = 0, tOffY = 0, appX = 1e9, appY = 1e9, openId = null;
+function applyOffset() {
+  if (Math.abs(offX) < 0.5 && Math.abs(offY) < 0.5) camera.clearViewOffset(); else camera.setViewOffset(innerWidth, innerHeight, offX, offY, innerWidth, innerHeight);
+  appX = offX; appY = offY;
+}
+function setOffsets() {
+  if (!openId) { tOffX = tOffY = 0; return; }
+  if (innerWidth > 760) { tOffX = (Math.min(420, innerWidth - 24) + 24) / 2; tOffY = 0; } else { tOffX = 0; tOffY = (innerHeight * 0.62) / 2; }
+}
+
+/* ============ HOTSPOT PINS ============ */
+const pinsEl = $("#pins");
+const pins = Object.entries(ZONES).map(([key, z]) => {
+  const el = document.createElement("button");
+  el.className = "pin"; el.dataset.zone = key; el.style.setProperty("--h", z.h + "px"); el.setAttribute("aria-label", "Open " + z.label);
+  el.innerHTML = `<span class="tag">${z.label}</span><span class="dot"></span>`; pinsEl.append(el);
+  return { key, el, pos: new V3(...z.pin) };
+});
+pinsEl.addEventListener("click", e => { const p = e.target.closest(".pin"); if (p) openZone(p.dataset.zone); });
+const tmp = new V3();
+function updatePins() {
+  const w = innerWidth, h = innerHeight;
+  for (const p of pins) {
+    tmp.copy(p.pos).project(camera);
+    const x = (tmp.x * 0.5 + 0.5) * w, y = (-tmp.y * 0.5 + 0.5) * h, vis = tmp.z < 1 && x > -40 && x < w + 40 && y > -40 && y < h + 40;
+    p.el.classList.toggle("show", vis); if (vis) p.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+  }
+}
+
+/* ============ CLICK RACKS / MANNEQUINS IN 3D ============ */
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), cv = renderer.domElement;
+function pick(ev) {
+  const r = cv.getBoundingClientRect();
+  ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects(pickables, false)[0]; return hit ? hit.object.userData.zone : null;
+}
+let down = null, hoverBusy = false;
+cv.addEventListener("pointerdown", e => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+cv.addEventListener("pointerup", e => {
+  if (!down) return; const mv = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t; down = null;
+  if (mv < 6 && dt < 500) { const z = pick(e); if (z) openZone(z); }
+});
+cv.addEventListener("pointermove", e => {
+  if (e.pointerType !== "mouse" || hoverBusy || e.buttons) return; hoverBusy = true;
+  requestAnimationFrame(() => { hoverBusy = false; const z = pick(e); cv.style.cursor = z ? "pointer" : "grab"; pins.forEach(p => p.el.classList.toggle("hot", p.key === z)); });
+});
+
+/* ============ PANELS ============ */
+const setNav = k => $$(".nav-btn").forEach(b => b.setAttribute("aria-current", b.dataset.nav === k));
+function showPanel(id) {
+  openId = id;
+  ["shop", "bag"].forEach(n => { const el = $("#" + n), on = n === id; el.classList.toggle("open", on); el.setAttribute("aria-hidden", String(!on)); });
+  document.body.classList.toggle("panel-open", !!id); setOffsets();
+  if (id) setTimeout(() => $("#" + id + " .x").focus({ preventScroll: true }), 380);
+}
+const closePanels = () => { showPanel(null); pins.forEach(p => p.el.classList.remove("active")); };
+document.addEventListener("click", e => { if (e.target.closest("[data-close]")) { closePanels(); setNav("explore"); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && openId) { closePanels(); setNav("explore"); } });
+
+const sel = {};
+const ICONS = { tee: "M9 4 2 8.5l3.2 4.3L8 11v15h16V11l2.8 1.8L30 8.5 23 4c-1.2 2.6-3.8 3.8-7 3.8S10.2 6.6 9 4Z", hoodie: "M11 3c.6 2.4 2.2 3.4 5 3.4S20.4 5.4 21 3l6 4 3 14-5 1.4V29H7v-6.6L2 21 5 7l6-4Z" };
+const icon = (k, hex) => `<span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="${ICONS[k]}" fill="${hex}" stroke="rgba(255,255,255,.35)" stroke-width="1"/></svg></span>`;
+function cardHTML(p) {
+  sel[p.id] ??= { color: p.colors[0], size: null };
+  const s = sel[p.id], c = SW[s.color];
+  return `<article class="card" data-pid="${p.id}">
+    <div class="card-top">${icon(p.kind, c[1])}<div><h3>${p.name}</h3><p class="price">${money(p.price)}</p></div></div>
+    <p class="fab">${FABRIC}</p>
+    <p class="lbl">Colour: <b>${c[0]}</b></p>
+    <div class="sws">${p.colors.map(k => `<button class="sw${k === s.color ? " on" : ""}" data-color="${k}" style="--c:${SW[k][1]}" aria-label="${SW[k][0]}" aria-pressed="${k === s.color}"></button>`).join("")}</div>
+    <p class="lbl">Size</p>
+    <div class="szs">${SIZES.map(z => `<button class="sz${z === s.size ? " on" : ""}" data-size="${z}" aria-pressed="${z === s.size}">${z}</button>`).join("")}</div>
+    <p class="err" role="alert"></p><button class="add">Add to Bag</button></article>`;
+}
+let shopKey = null;
+function renderShop() {
+  const body = $("#shopBody"), st = body.scrollTop;
+  if (shopKey === "all") {
+    $("#shopEb").textContent = "Browse the store"; $("#shopTitle").textContent = "All Zones";
+    body.innerHTML = Object.entries(ZONES).map(([k, z]) => `<button class="zone-btn" data-zone="${k}"><b style="font:600 15px var(--d);letter-spacing:.1em;text-transform:uppercase">${z.title}</b><span aria-hidden="true">→</span></button>`).join("");
+  } else { const z = ZONES[shopKey]; $("#shopEb").textContent = z.eb; $("#shopTitle").textContent = z.title; body.innerHTML = z.products.map(cardHTML).join(""); }
+  body.scrollTop = st;
+}
+function openZone(key) {
+  if (key === "checkout") { openBag(); return; }
+  shopKey = key; renderShop(); $("#shopBody").scrollTop = 0; showPanel("shop"); flyZone(key); setNav(key);
+  pins.forEach(p => p.el.classList.toggle("active", p.key === key));
+}
+$("#shopBody").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.zone) { openZone(b.dataset.zone); return; }
+  const card = b.closest(".card"); if (!card) return;
+  const p = findProduct(card.dataset.pid), s = sel[p.id];
+  if (b.dataset.color) { s.color = b.dataset.color; renderShop(); }
+  else if (b.dataset.size) { s.size = b.dataset.size; renderShop(); }
+  else if (b.classList.contains("add")) {
+    if (!s.size) { card.querySelector(".err").textContent = "Please select a size."; return; }
+    addToCart(p.id, s.color, s.size); s.size = null; renderShop(); toast(`Added to bag: ${p.name}`);
+  }
+});
+
+/* ---- cart ---- */
+const KEY = "ravage3d-cart";
+let cart = []; try { cart = (JSON.parse(localStorage.getItem(KEY)) || []).filter(i => findProduct(i.pid) && SW[i.color] && SIZES.includes(i.size) && i.qty > 0); } catch {}
+let promoOn = false;
+function addToCart(pid, color, size) {
+  const f = cart.find(i => i.pid === pid && i.color === color && i.size === size);
+  if (f) f.qty = Math.min(f.qty + 1, 10); else cart.push({ pid, color, size, qty: 1 });
+  renderBag();
+}
+function totals() {
+  const sub = cart.reduce((n, i) => n + i.qty * findProduct(i.pid).price, 0), disc = promoOn ? Math.round(sub * CONFIG.promo.rate * 100) / 100 : 0;
+  return { sub, disc, total: sub - disc };
+}
+function renderBag() {
+  try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch {}
+  const count = cart.reduce((n, i) => n + i.qty, 0);
+  $("#count").textContent = count; $("#bagFoot").hidden = !count;
+  $("#bagItems").innerHTML = count ? cart.map((i, n) => {
+    const p = findProduct(i.pid);
+    return `<div class="line">${icon(p.kind, SW[i.color][1])}<div class="meta"><b>${p.name}</b><span>${SW[i.color][0]} · Size ${i.size}</span>
+      <div class="qty"><button data-act="dec" data-i="${n}" aria-label="Decrease quantity">−</button><em>${i.qty}</em><button data-act="inc" data-i="${n}" aria-label="Increase quantity">+</button><button class="rm" data-act="rm" data-i="${n}">Remove</button></div></div>
+      <div class="amt">${money(i.qty * p.price)}</div></div>`;
+  }).join("") : `<div class="empty"><p>Your bag is empty.</p><p style="margin-top:6px;font-size:13px">Click a rack in the store to start shopping.</p></div>`;
+  const t = totals();
+  $("#tSub").textContent = money(t.sub); $("#tDiscRow").hidden = !promoOn; $("#tDisc").textContent = "− " + money(t.disc); $("#tTotal").textContent = money(t.total) + " + delivery";
+}
+function openBag() { renderBag(); showPanel("bag"); flyZone("checkout"); setNav("explore"); pins.forEach(p => p.el.classList.toggle("active", p.key === "checkout")); }
+$("#cartBtn").addEventListener("click", openBag);
+$("#bagItems").addEventListener("click", e => {
+  const b = e.target.closest("button[data-act]"); if (!b) return;
+  const n = +b.dataset.i, i = cart[n], a = b.dataset.act;
+  if (a === "rm") cart.splice(n, 1); else { i.qty = Math.min(i.qty + (a === "inc" ? 1 : -1), 10); if (i.qty < 1) cart.splice(n, 1); }
+  renderBag();
+});
+$("#promoBtn").addEventListener("click", () => {
+  promoOn = $("#promoIn").value.trim().toUpperCase() === CONFIG.promo.code;
+  const m = $("#promoMsg"); m.textContent = promoOn ? "10% off applied." : "That code isn't valid."; m.style.color = promoOn ? "#7ee2a0" : "#ff8a8c"; renderBag();
+});
+$("#promoIn").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("#promoBtn").click(); } });
+const form = $("#orderForm");
+try { Object.entries(JSON.parse(localStorage.getItem("ravage3d-customer")) || {}).forEach(([k, v]) => { if (form.elements[k]) form.elements[k].value = v; }); } catch {}
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(form)); ["name", "address", "city", "phone"].forEach(k => f[k] = (f[k] || "").trim());
+  const err = !cart.length ? "Your bag is empty." : !f.name || !f.address || !f.city ? "Please fill in your name, address and city."
+    : !/^(?:\+?94|0)\d{9}$/.test(f.phone.replace(/[\s-]/g, "")) ? "Please enter a valid Sri Lankan phone number." : "";
+  $("#formErr").textContent = err; if (err) return;
+  const t = totals();
+  const lines = cart.map((i, n) => { const p = findProduct(i.pid); return `${n + 1}. ${p.name}\n   ${SW[i.color][0]}, Size ${i.size} × ${i.qty} = ${money(i.qty * p.price)}`; });
+  const msg = ["*NEW ORDER - RAVAGE CLOTHING*", "", ...lines, "", `Subtotal: ${money(t.sub)}`, promoOn ? `Discount (${CONFIG.promo.code}): -${money(t.disc)}` : null, "Delivery: to be confirmed",
+    `*Total: ${money(t.total)} + delivery*`, "", "*Delivery Details*", `Name: ${f.name}`, `Address: ${f.address}`, `City: ${f.city}`, `Phone: ${f.phone}`, "", `Payment: ${f.payment}`].filter(l => l !== null).join("\n");
+  try { localStorage.setItem("ravage3d-customer", JSON.stringify({ name: f.name, address: f.address, city: f.city, phone: f.phone })); } catch {}
+  const a = Object.assign(document.createElement("a"), { href: `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, target: "_blank", rel: "noopener" });
+  document.body.append(a); a.click(); a.remove(); toast("Opening WhatsApp. Press send to place your order.");
+});
+
+/* ============ NAV + CAMERA BUTTONS ============ */
+$("#nav").addEventListener("click", e => {
+  const b = e.target.closest("[data-nav]"); if (!b) return; const k = b.dataset.nav;
+  if (k === "explore") { closePanels(); const h = homeView(); flyTo(h.pos, h.target); setNav("explore"); } else openZone(k);
+});
+$("#bottom").addEventListener("click", e => {
+  const b = e.target.closest("[data-cam]"); if (!b) return; const k = b.dataset.cam;
+  if (k === "spin") { closePanels(); setNav("explore"); startSpin(); }
+  if (k === "plan") { closePanels(); setNav("explore"); const p = planView(); flyTo(p.pos, p.target, 1.4); }
+  if (k === "in") zoomBy(0.7); if (k === "out") zoomBy(1.4);
+});
+let hintGone = false; const hideHint = () => { if (!hintGone) { hintGone = true; $("#hint").classList.add("gone"); } };
+setTimeout(hideHint, 9000);
+
+/* ============ RESIZE + LOOP ============ */
+addEventListener("resize", () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); setOffsets(); appX = 1e9; });
+{ const h = homeView(); camera.position.copy(h.pos.clone().sub(h.target).multiplyScalar(1.5).add(h.target)); controls.target.copy(h.target); flyTo(h.pos, h.target, 2.6); }
+renderBag();
+const UP = new V3(0, 1, 0);
+let last = performance.now(), frames = 0;
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, 0.05); last = now;
+  if (tween) {
+    tween.t += dt / tween.dur; const k = ease(Math.min(tween.t, 1));
+    camera.position.lerpVectors(tween.p0, tween.p1, k); controls.target.lerpVectors(tween.t0, tween.t1, k); if (tween.t >= 1) tween = null;
+  } else if (spin) {
+    const a = Math.min(dt * (Math.PI * 2 / 8), Math.PI * 2 - spin.done); spin.done += a;
+    camera.position.sub(controls.target).applyAxisAngle(UP, -a).add(controls.target); if (spin.done >= Math.PI * 2 - 1e-4) spin = null;
+  }
+  const lerp = reduced ? 1 : 1 - Math.exp(-dt * 7);
+  offX += (tOffX - offX) * lerp; offY += (tOffY - offY) * lerp;
+  if (Math.abs(offX - appX) > 0.1 || Math.abs(offY - appY) > 0.1) applyOffset();
+  controls.update(); controls.target.clamp(panMin, panMax);
+  renderer.render(scene, camera); updatePins();
+  if (++frames === 3) $("#loader").classList.add("gone");
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
 </script>
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;background:#121316;color:#ccc;padding:24px;text-align:center">Please enable JavaScript to view the 3D store.</p></noscript>
 </body>
 </html>
