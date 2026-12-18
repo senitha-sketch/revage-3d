@@ -72,6 +72,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .sz:hover{border-color:#fff}
 .sz.on{background:#fff;color:#111;border-color:#fff}
 .err{color:#ff8a8c;font-size:12.5px;min-height:18px;margin-top:6px}
+.photo{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:rgba(255,255,255,.06);margin-bottom:12px;display:block}
+.sw.th{width:46px;height:56px;border-radius:10px;overflow:hidden;padding:0;background:rgba(255,255,255,.06)}
+.sw.th img{width:100%;height:100%;object-fit:cover;display:block}
+.ico img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+#tip{position:fixed;z-index:25;left:0;top:0;pointer-events:none;padding:8px 12px;border-radius:10px;font:600 12px var(--d);letter-spacing:.1em;opacity:0;transform:translate(14px,14px);transition:opacity .15s;white-space:nowrap}
 .add,.primary{width:100%;padding:14px;border-radius:12px;background:#fff;color:#111;font:600 13px var(--d);letter-spacing:.2em;text-transform:uppercase;transition:.25s}
 .add:hover,.primary:hover{background:var(--coral);color:#fff}
 .zone-btn{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left;padding:16px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:rgba(255,255,255,.04);transition:.25s}
@@ -149,7 +154,7 @@ body.panel-open #hint,body.panel-open #orbit{opacity:0}
   <button class="mini" data-cam="out" aria-label="Zoom out">−</button><i></i>
   <button data-cam="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 12h9V3M12 12v9"/></svg>FLOOR PLAN</button>
 </div>
-<p id="hint">Drag to rotate · Scroll to zoom · Click a rack to shop</p>
+<p id="hint">Drag to rotate · Hover a tee for its price · Click to shop</p>
 
 <aside id="shop" class="panel glass" aria-hidden="true" role="dialog" aria-label="Shop this zone">
   <div class="p-head"><div><p class="eyebrow" id="shopEb"></p><h2 id="shopTitle"></h2></div><button class="x" data-close aria-label="Close">×</button></div>
@@ -177,12 +182,13 @@ body.panel-open #hint,body.panel-open #orbit{opacity:0}
         <label class="radio"><input type="radio" name="payment" value="Cash on Delivery (COD)" checked> Cash on Delivery (COD)</label>
         <label class="radio"><input type="radio" name="payment" value="Bank Transfer"> Bank Transfer</label>
         <p id="formErr" class="err" role="alert"></p>
-        <button class="primary" type="submit">Complete Order</button>
+        <button class="primary" type="submit">Place Order</button>
         <p class="note">Your order is sent to us on WhatsApp and confirmed once we reply.</p>
       </form>
     </div>
   </div>
 </aside>
+<div id="tip" class="glass"></div>
 <div id="toast" class="glass" role="status"></div>
 <div id="loader"><p>BUILDING THE STORE…</p></div>
 <div id="fail"><p id="failMsg"></p></div>
@@ -191,6 +197,8 @@ body.panel-open #hint,body.panel-open #orbit{opacity:0}
 /* ============ SETTINGS ============ */
 const CONFIG = { whatsapp: "94705650921", promo: { code: "RAVAGE10", rate: 0.10 } };
 const SIZES = ["S", "M", "L", "XL"];
+// Local photo files: keep these next to this HTML file (or change the paths). If one is missing, a drawn placeholder is used.
+const IMAGES = { navy: "navy.jpg", grey: "grey.jpg", white: "white.jpg", black: "black.jpg" };
 const FABRIC = "Breathable, sweat-wicking fabric engineered for ultimate performance.";
 const SW = { white: ["White", "#f3f3f1"], grey: ["Heather Grey", "#9b9da1"], navy: ["Navy Blue", "#1c2b52"], black: ["Black", "#151517"] };
 const ALL4 = ["white", "grey", "navy", "black"];
@@ -201,8 +209,7 @@ const ZONES = {
     products: [{ id: "t-perf", name: "Ravage Performance Tee", price: 1900, kind: "tee", colors: ALL4 }] },
   perf: { label: "TRAINING", title: "Training", eb: "Built to move", pin: [-7.2, 2.8, -0.7], h: 42,
     f: [-7.2, 1.4, -0.7], o: [6.6, 2.6, 3.4],
-    products: [{ id: "p-train", name: "Ravage Training Tee", price: 2200, kind: "tee", colors: ["navy", "black", "grey"] },
-               { id: "p-hood", name: "Ravage Zip Hoodie", price: 4900, kind: "hoodie", colors: ["black", "grey", "navy"] }] },
+    products: [{ id: "p-train", name: "Ravage Training Tee", price: 2200, kind: "tee", colors: ["navy", "black", "grey"] }] },
   new: { label: "NEW DROPS", title: "New Drops", eb: "Just dropped", pin: [0.5, 1.7, 0.2], h: 50,
     f: [0.6, 0.9, 0.2], o: [4.6, 5.2, 5.6],
     products: [{ id: "n-over", name: "Ravage Oversized Street Tee", price: 2400, kind: "tee", colors: ["white", "black", "grey"] },
@@ -302,6 +309,9 @@ function glowPlane(x, z, w, d, op = 0.35) {
 }
 
 /* ---- clothing ---- */
+const markTex = c => canvasTex(128, 128, g => { g.strokeStyle = c; g.lineWidth = 14; g.lineCap = g.lineJoin = "round"; g.beginPath(); g.moveTo(22, 104); g.lineTo(58, 26); g.lineTo(70, 26); g.lineTo(106, 104); g.moveTo(40, 76); g.lineTo(88, 76); g.stroke(); });
+const markMats = {};
+const markMat = ck => markMats[ck === "white" ? "d" : "l"] ??= new THREE.MeshStandardMaterial({ map: markTex(ck === "white" ? "#15161a" : "#f4f4f2"), transparent: true, roughness: 1 });
 const gGeo = {};
 function garmentGeo(kind) {
   if (gGeo[kind]) return gGeo[kind];
@@ -317,10 +327,12 @@ function garmentGeo(kind) {
   g.translate(0, 0, -0.05); return (gGeo[kind] = g);
 }
 const hookGeo = new THREE.TorusGeometry(0.05, 0.009, 6, 12, Math.PI * 1.5), collarGeo = new THREE.TorusGeometry(0.17, 0.024, 6, 14, Math.PI);
-function hang(parent, kind, ck, x, y, sc = 0.5) {
+function hang(parent, kind, ck, x, y, sc = 0.5, pid = null) {
   const g = grp(parent, x, y, 0);
   const hook = new THREE.Mesh(hookGeo, M.steel); hook.position.y = 0.06; hook.rotation.z = Math.PI * 0.25 + 0.4; put(g, hook, { cast: false });
-  const body = new THREE.Mesh(garmentGeo(kind), gm(ck)); body.scale.setScalar(sc); body.position.y = -0.05; put(g, body);
+  const body = new THREE.Mesh(garmentGeo(kind), gm(ck).clone()); body.scale.setScalar(sc); body.position.y = -0.05; put(g, body);
+  if (pid) { body.userData.color = ck; body.userData.pid = pid; }
+  const mk = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), markMat(ck)); mk.scale.setScalar(0.2 * sc); mk.position.set(0.2 * sc, -0.05 - 0.3 * sc, 0.085 * sc + 0.004); put(g, mk, { cast: false, pick: false });
   const col = new THREE.Mesh(collarGeo, gm(ck, 0.7)); col.rotation.z = Math.PI; col.scale.set(sc, sc * 0.65, sc); col.position.set(0, -0.05, 0.05); put(g, col, { cast: false });
   if (kind === "hoodie") {
     const hood = new THREE.Mesh(new THREE.SphereGeometry(0.2, 14, 10), gm(ck, 0.82)); hood.scale.set(1.5 * sc * 2, 0.75 * sc * 2, 0.55 * sc * 2); hood.position.set(0, -0.02, -0.1 * sc * 2); put(g, hood);
@@ -400,11 +412,19 @@ led(world, 5.8, 0.04, 0.05, 5.1, 4.02, -5.92);
   pane(-1.2, 0.6, 2.7, 4.1); pane(-1.17, -0.33, 0.18, 2.7); pane(-0.27, 0.57, 0.18, 2.7);
   box(G, 0.04, 0.9, 0.05, M.steel, -0.38, 1.1, 0.05, { pick: false }); box(G, 0.04, 0.9, 0.05, M.steel, -0.22, 1.1, 0.05, { pick: false });
 }
+if (location.protocol !== "file:") { // framed photo posters (WebGL can't read local files opened via file://)
+  const tl = new THREE.TextureLoader();
+  [["navy", -5.6], ["grey", -3.2]].forEach(([k, x]) => {
+    box(world, 1.15, 1.4, 0.06, M.black, x, 3.4, -5.93, { pick: false });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.25), new THREE.MeshBasicMaterial({ color: 0x2a2b2f })); m.position.set(x, 3.4, -5.89); world.add(m);
+    tl.load(IMAGES[k], t => { t.colorSpace = THREE.SRGBColorSpace; m.material.map = t; m.material.color.set(0xffffff); m.material.needsUpdate = true; }, undefined, () => {});
+  });
+}
 // PERFORMANCE TEES: back wall rack with white / grey / navy / black tees
 curZone = "tees";
 {
   const r = rack(-4.4, -5.25, 0, 5.6, 1.78, true);
-  ["white", "grey", "navy", "black", "white", "navy"].forEach((c, i) => hang(r, "tee", c, -2.1 + i * 0.84, 1.78));
+  ["white", "grey", "navy", "black", "white", "navy"].forEach((c, i) => hang(r, "tee", c, -2.1 + i * 0.84, 1.78, 0.5, "t-perf"));
   stack(r, -1.7, 2.38, -0.1, ["white", "grey", "navy"]); stack(r, -0.2, 2.38, -0.1, ["black", "navy", "grey"]); stack(r, 1.4, 2.38, -0.1, ["grey", "white", "black"]);
   glowPlane(-4.4, -4.6, 6, 1.8, 0.18);
 }
@@ -412,7 +432,7 @@ curZone = "tees";
 curZone = "perf";
 {
   const r = rack(-7.35, -0.7, Math.PI / 2, 5.4, 1.78, true);
-  ["navy", "black", "grey", "black", "navy"].forEach((c, i) => hang(r, i % 2 ? "hoodie" : "tee", c, -1.9 + i * 0.95, 1.78, 0.46));
+  ["navy", "black", "grey", "black", "navy"].forEach((c, i) => hang(r, "tee", c, -1.9 + i * 0.95, 1.78, 0.46, "p-train"));
   stack(r, -1.4, 2.38, -0.1, ["grey", "navy"], 0.7, 0.5); stack(r, 0.2, 2.38, -0.1, ["black", "grey", "navy"], 0.7, 0.5); stack(r, 1.7, 2.38, -0.1, ["navy", "black"], 0.7, 0.5);
   glowPlane(-6.7, -0.7, 1.8, 6, 0.18);
   box(world, 3.2, 0.25, 1.7, M.dark, -5.0, 0.125, 4.7); box(world, 2.8, 0.25, 1.7, M.dark, 4.3, 0.125, 4.7);
@@ -520,17 +540,28 @@ const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), cv = renderer.domE
 function pick(ev) {
   const r = cv.getBoundingClientRect();
   ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera);
-  const hit = ray.intersectObjects(pickables, false)[0]; return hit ? hit.object.userData.zone : null;
+  const hit = ray.intersectObjects(pickables, false)[0]; return hit ? hit.object : null;
 }
+const tip = $("#tip"); let hovered = null;
+function setHover(m) {
+  if (hovered === m) return;
+  if (hovered?.userData.pid) hovered.material.emissive.setHex(0);
+  hovered = m; if (m?.userData.pid) m.material.emissive.setHex(0x7a6335); // warm glow on the hovered tee
+}
+cv.addEventListener("pointerleave", () => { setHover(null); tip.style.opacity = 0; });
 let down = null, hoverBusy = false;
 cv.addEventListener("pointerdown", e => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
 cv.addEventListener("pointerup", e => {
   if (!down) return; const mv = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t; down = null;
-  if (mv < 6 && dt < 500) { const z = pick(e); if (z) openZone(z); }
+  if (mv < 6 && dt < 500) { const m = pick(e); if (m) openZone(m.userData.zone, m.userData); }
 });
 cv.addEventListener("pointermove", e => {
   if (e.pointerType !== "mouse" || hoverBusy || e.buttons) return; hoverBusy = true;
-  requestAnimationFrame(() => { hoverBusy = false; const z = pick(e); cv.style.cursor = z ? "pointer" : "grab"; pins.forEach(p => p.el.classList.toggle("hot", p.key === z)); });
+  requestAnimationFrame(() => {
+    hoverBusy = false; const m = pick(e), u = m?.userData, z = u?.zone;
+    cv.style.cursor = m ? "pointer" : "grab"; pins.forEach(p => p.el.classList.toggle("hot", p.key === z)); setHover(m);
+    if (u?.pid) { const p = findProduct(u.pid); tip.textContent = `${p.name} · ${SW[u.color][0]} · ${money(p.price)}`; tip.style.left = e.clientX + "px"; tip.style.top = e.clientY + "px"; tip.style.opacity = 1; } else tip.style.opacity = 0;
+  });
 });
 
 /* ============ PANELS ============ */
@@ -547,15 +578,26 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && openId) { 
 
 const sel = {};
 const ICONS = { tee: "M9 4 2 8.5l3.2 4.3L8 11v15h16V11l2.8 1.8L30 8.5 23 4c-1.2 2.6-3.8 3.8-7 3.8S10.2 6.6 9 4Z", hoodie: "M11 3c.6 2.4 2.2 3.4 5 3.4S20.4 5.4 21 3l6 4 3 14-5 1.4V29H7v-6.6L2 21 5 7l6-4Z" };
-const icon = (k, hex) => `<span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="${ICONS[k]}" fill="${hex}" stroke="rgba(255,255,255,.35)" stroke-width="1"/></svg></span>`;
+const thumb = k => `<span class="ico"><img src="${IMAGES[k]}" data-c="${k}" alt=""></span>`;
+// drawn placeholder used automatically if a photo file can't be loaded
+const phCache = {};
+function ph(k) {
+  if (phCache[k]) return phCache[k];
+  const c = document.createElement("canvas"); c.width = 240; c.height = 300; const g = c.getContext("2d");
+  g.fillStyle = "#1c1d21"; g.fillRect(0, 0, 240, 300); g.translate(24, 50); g.scale(6, 6);
+  const path = new Path2D(ICONS.tee); g.fillStyle = SW[k][1]; g.fill(path); g.strokeStyle = "rgba(255,255,255,.35)"; g.lineWidth = .4; g.stroke(path);
+  return (phCache[k] = c.toDataURL());
+}
+addEventListener("error", e => { const t = e.target; if (t?.tagName === "IMG" && t.dataset.c && !t.dataset.fb) { t.dataset.fb = 1; t.src = ph(t.dataset.c); } }, true);
 function cardHTML(p) {
   sel[p.id] ??= { color: p.colors[0], size: null };
   const s = sel[p.id], c = SW[s.color];
   return `<article class="card" data-pid="${p.id}">
-    <div class="card-top">${icon(p.kind, c[1])}<div><h3>${p.name}</h3><p class="price">${money(p.price)}</p></div></div>
+    <img class="photo" src="${IMAGES[s.color]}" data-c="${s.color}" alt="${p.name} in ${c[0]}">
+    <div class="card-top"><div><h3>${p.name}</h3><p class="price">${money(p.price)}</p></div></div>
     <p class="fab">${FABRIC}</p>
     <p class="lbl">Colour: <b>${c[0]}</b></p>
-    <div class="sws">${p.colors.map(k => `<button class="sw${k === s.color ? " on" : ""}" data-color="${k}" style="--c:${SW[k][1]}" aria-label="${SW[k][0]}" aria-pressed="${k === s.color}"></button>`).join("")}</div>
+    <div class="sws">${p.colors.map(k => `<button class="sw th${k === s.color ? " on" : ""}" data-color="${k}" aria-label="${SW[k][0]}" aria-pressed="${k === s.color}"><img src="${IMAGES[k]}" data-c="${k}" alt=""></button>`).join("")}</div>
     <p class="lbl">Size</p>
     <div class="szs">${SIZES.map(z => `<button class="sz${z === s.size ? " on" : ""}" data-size="${z}" aria-pressed="${z === s.size}">${z}</button>`).join("")}</div>
     <p class="err" role="alert"></p><button class="add">Add to Bag</button></article>`;
@@ -569,9 +611,9 @@ function renderShop() {
   } else { const z = ZONES[shopKey]; $("#shopEb").textContent = z.eb; $("#shopTitle").textContent = z.title; body.innerHTML = z.products.map(cardHTML).join(""); }
   body.scrollTop = st;
 }
-function openZone(key) {
+function openZone(key, hit) {
   if (key === "checkout") { openBag(); return; }
-  shopKey = key; renderShop(); $("#shopBody").scrollTop = 0; showPanel("shop"); flyZone(key); setNav(key);
+  shopKey = key; if (hit?.pid) sel[hit.pid] = { color: hit.color, size: sel[hit.pid]?.size ?? null }; renderShop(); $("#shopBody").scrollTop = 0; tip.style.opacity = 0; showPanel("shop"); flyZone(key); setNav(key);
   pins.forEach(p => p.el.classList.toggle("active", p.key === key));
 }
 $("#shopBody").addEventListener("click", e => {
@@ -606,7 +648,7 @@ function renderBag() {
   $("#count").textContent = count; $("#bagFoot").hidden = !count;
   $("#bagItems").innerHTML = count ? cart.map((i, n) => {
     const p = findProduct(i.pid);
-    return `<div class="line">${icon(p.kind, SW[i.color][1])}<div class="meta"><b>${p.name}</b><span>${SW[i.color][0]} · Size ${i.size}</span>
+    return `<div class="line">${thumb(i.color)}<div class="meta"><b>${p.name}</b><span>${SW[i.color][0]} · Size ${i.size}</span>
       <div class="qty"><button data-act="dec" data-i="${n}" aria-label="Decrease quantity">−</button><em>${i.qty}</em><button data-act="inc" data-i="${n}" aria-label="Increase quantity">+</button><button class="rm" data-act="rm" data-i="${n}">Remove</button></div></div>
       <div class="amt">${money(i.qty * p.price)}</div></div>`;
   }).join("") : `<div class="empty"><p>Your bag is empty.</p><p style="margin-top:6px;font-size:13px">Click a rack in the store to start shopping.</p></div>`;
